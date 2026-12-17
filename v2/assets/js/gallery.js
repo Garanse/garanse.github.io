@@ -299,10 +299,10 @@
     $("viewer-next").hidden = i >= state.filtered.length - 1;
     preload(i - 2); preload(i + 2);
     var item = state.filtered[i];
-    if (item) {
-      var url = new URL(location.href);
-      url.searchParams.set("oeuvre", item.slug);
-      history.replaceState(null, "", url);
+    if (item && !viewer.hidden) {
+      // URL réelle de la toile, sans rechargement : partage direct,
+      // un refresh ouvre la page statique de la toile.
+      history.replaceState({ viewer: i }, "", item.url);
     }
   }
   function openViewer(index) {
@@ -310,17 +310,21 @@
     state.lastFocus = document.activeElement;
     viewer.hidden = false;
     document.body.style.overflow = "hidden";
+    history.pushState({ viewer: index }, "", state.filtered[index].url);
     renderViewer();
     $("viewer-close").focus();
   }
-  function closeViewer() {
+  function closeViewer(fromPop) {
     viewer.hidden = true;
     document.body.style.overflow = "";
-    var url = new URL(location.href);
-    url.searchParams.delete("oeuvre");
-    history.replaceState(null, "", url);
+    if (!fromPop) history.back(); // revient à l'URL galerie (filtres inclus)
     if (state.lastFocus) state.lastFocus.focus();
   }
+  addEventListener("popstate", function (event) {
+    if (!viewer.hidden && !(event.state && "viewer" in event.state)) {
+      closeViewer(true);
+    }
+  });
   function canStep(step) {
     var n = state.viewerIndex + step;
     return n >= 0 && n < state.filtered.length;
