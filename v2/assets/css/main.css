@@ -451,3 +451,9 @@ body .pswp { --pswp-bg: #fff; --pswp-icon-color: #1a1a1a; --pswp-icon-color-seco
 body .pswp__button--share { width: auto !important; color: var(--ink); }
 .card-frame picture { display: block; }
 .card-img { height: auto; }
+
+/* Sticky offsets alignés sur la hauteur réelle de l'en-tête */
+.site-header { height: 84px; min-height: 84px; }
+.toolbar { top: 84px; margin-bottom: 1rem; }
+@media (min-width: 768px) { .toolbar { top: 84px; } }
+.card-img { object-fit: contain; }
