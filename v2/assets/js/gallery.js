@@ -479,16 +479,25 @@
         "https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe.esm.js");
     }
     pswpLoading.then(function (mod) {
-      var w = item.pxW || 1080;
-      var h = item.pxH || Math.round(1080 * (item.heightCm || 1) / (item.widthCm || 1));
-      var scale = Math.min(1, 1080 / Math.max(w, h));
-      var pswp = new mod.default({
-        dataSource: [{ src: item.images["1080"], width: Math.round(w * scale),
-                       height: Math.round(h * scale), alt: item.alt }],
-        index: 0, bgOpacity: 1, showHideAnimationType: "fade",
-        wheelToZoom: true, pinchToClose: true, closeOnVerticalDrag: true,
-        counter: false, arrowPrev: false, arrowNext: false
+      var dataSource = state.filtered.map(function (it) {
+        var w = it.pxW || 1080;
+        var h = it.pxH || Math.round(1080 * (it.heightCm || 1) / (it.widthCm || 1));
+        var scale = Math.min(1, 1080 / Math.max(w, h));
+        return { src: it.images["1080"], width: Math.round(w * scale),
+                 height: Math.round(h * scale), alt: it.alt, item: it };
       });
+      var pswp = new mod.default({
+        dataSource: dataSource, index: state.viewerIndex,
+        bgOpacity: 1, showHideAnimationType: "fade",
+        wheelToZoom: true, pinchToClose: true, closeOnVerticalDrag: true
+      });
+      pswp.on("change", function () {
+        state.viewerIndex = pswp.currIndex;
+        var it = state.filtered[pswp.currIndex];
+        if (it) history.replaceState({ viewer: pswp.currIndex }, "",
+                                     it.url + location.search);
+      });
+      pswp.on("close", function () { renderViewer(); });
       pswp.init();
     }).catch(function () {});
   }
