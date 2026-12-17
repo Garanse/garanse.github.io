@@ -10,7 +10,7 @@
 (function () {
   "use strict";
 
-  var BASE = document.querySelector('link[rel="stylesheet"]').href
+  var BASE = document.querySelector('link[href$="/assets/css/main.css"]').href
     .replace(/\/assets\/css\/main\.css.*$/, "");
   var DATA_URL = BASE + "/assets/data/artworks.json";
   var EMAIL = "annegaranse@gmail.com";
