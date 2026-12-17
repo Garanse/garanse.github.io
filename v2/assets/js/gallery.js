@@ -419,12 +419,13 @@
     renderViewer();
     $("viewer-close").focus();
     try {
-      if (!localStorage.getItem("garanse-swipe-hint")) {
+      var hintCount = parseInt(localStorage.getItem("garanse-swipe-hint") || "0", 10);
+      if (hintCount < 3) {
         $("viewer-hint").hidden = false;
-        localStorage.setItem("garanse-swipe-hint", "1");
-        setTimeout(function () { $("viewer-hint").hidden = true; }, 3500);
+        localStorage.setItem("garanse-swipe-hint", String(hintCount + 1));
+        setTimeout(function () { $("viewer-hint").hidden = true; }, 4000);
       }
-    } catch (e) {}
+    } catch (e) { $("viewer-hint").hidden = false; }
   }
   function closeViewer(fromPop) {
     viewer.hidden = true;
