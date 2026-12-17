@@ -62,7 +62,7 @@ steps:
 
 - script: |
     cd build
-    rm -rf *
+    find . -mindepth 1 -maxdepth 1 ! -name v2 ! -name '.*' -exec rm -rf {} +
   workingDirectory: $(Build.StagingDirectory)
   displayName: "[Git] Removing previous build"
 
