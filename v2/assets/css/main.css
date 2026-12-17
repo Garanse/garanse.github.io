@@ -368,3 +368,27 @@ html[data-direction="12"] .page h1 { letter-spacing: .26em; }
 /* Swipe visionneuse : pan-y partout, sinon le panneau défilant
    intercepte le geste horizontal hors de l'image (pointercancel). */
 .viewer, .viewer * { touch-action: pan-y; }
+
+/* Pages texte : cartes, navigation années, listes d'expos */
+.facts { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 1.6rem 0; }
+@media (min-width: 640px) { .facts { grid-template-columns: repeat(3, 1fr); } }
+.fact { border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; background: var(--bg); }
+.fact b { display: block; font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: .3rem; font-variant-numeric: tabular-nums; }
+.fact span { color: var(--ink-muted); font-size: .9rem; line-height: 1.5; }
+.contact-grid { display: grid; gap: 1rem; margin: 1.4rem 0; }
+@media (min-width: 640px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+.contact-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem; }
+.contact-card h3 { font-family: var(--font-serif); text-transform: none; letter-spacing: 0; color: var(--ink); margin: .1rem 0 .5rem; font-size: 1.15rem; }
+.contact-card p { margin: 0; }
+.contact-card a { display: inline-flex; align-items: center; min-height: 44px; }
+.biglink { font-family: var(--font-serif); font-size: 1.15rem; word-break: break-word; }
+.yearnav { display: flex; gap: .5rem; flex-wrap: wrap; margin: 0 0 1.4rem; }
+.yearnav a { min-height: 44px; display: inline-flex; align-items: center; padding: .3rem 1rem; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; }
+.expo-year { scroll-margin-top: 110px; }
+.expo-year > h1 { font-family: var(--display); font-weight: 500; font-size: 2rem; margin: 2.2rem 0 .6rem; line-height: 1.15; }
+.expo-year h3 { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 1.6rem 0 .3rem; }
+.expo-year ul { list-style: none; padding: 0; margin: 0; }
+.expo-year li { padding: .55rem 0; border-bottom: 1px solid var(--border); line-height: 1.55; }
+.expo-year li p { margin: .2rem 0; font-size: 1rem; }
+.all-works { list-style: none; padding: 0; }
+.all-works li { padding: .5rem 0; border-bottom: 1px solid var(--border); line-height: 1.55; }
