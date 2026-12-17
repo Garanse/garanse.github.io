@@ -386,102 +386,36 @@
     if (item && !viewer.hidden) {
       // URL réelle de la toile, sans rechargement : partage direct,
       // un refresh ouvre la page statique de la toile.
-      history.replaceState({ viewer: i }, "", item.url);
+      history.replaceState({ viewer: i }, "", item.url + location.search);
     }
-  }
-  /* ---------- Visionneuse PhotoSwipe v5 (chargée à la demande) ---------- */
-  var pswp = null, pswpLoading = null;
-  function loadPhotoSwipe() {
-    if (!pswpLoading) {
-      var css = document.createElement("link");
-      css.rel = "stylesheet";
-      css.href = "https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe.css";
-      document.head.appendChild(css);
-      pswpLoading = import(
-        "https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe.esm.js");
-    }
-    return pswpLoading;
-  }
-  function captionHTML(item) {
-    var mail = "mailto:" + EMAIL + "?subject=" +
-      encodeURIComponent("Renseignement — " + item.quote) +
-      "&body=" + encodeURIComponent("Bonjour,\n\nJe me renseigne sur cette toile :\n" +
-        location.origin + item.url);
-    return '<div class="pswp-caption-inner">' +
-      '<p class="pswp-quote">« ' + esc(item.quote) + ' »' +
-      (item.quoteAuthor ? ' <span>— ' + esc(item.quoteAuthor) + "</span>" : "") + "</p>" +
-      '<p class="pswp-meta">' + esc(item.medium) + " · " + esc(item.dimensionsLabel) +
-      (item.priceEur ? " · <strong>" + fmtPrice(item.priceEur) + "</strong>"
-                     : ' · <span class="badge-sold">Vendue</span>') + "</p>" +
-      (item.priceEur ? '<a class="pswp-cta" href="' + mail +
-        '">Se renseigner / réserver</a>' : "") +
-      "</div>";
   }
   function openViewer(index) {
     state.viewerIndex = index;
     state.lastFocus = document.activeElement;
-    loadPhotoSwipe().then(function (mod) {
-      var PhotoSwipe = mod.default;
-      var dataSource = state.filtered.map(function (item) {
-        var w = item.pxW || 1080;
-        var h = item.pxH || Math.round(1080 * (item.heightCm || 1) /
-                                        (item.widthCm || 1));
-        var scale = Math.min(1, 1080 / Math.max(w, h));
-        return { src: item.images["1080"], width: Math.round(w * scale),
-                 height: Math.round(h * scale), alt: item.alt, item: item };
-      });
-      pswp = new PhotoSwipe({
-        dataSource: dataSource,
-        index: index,
-        bgOpacity: 1,
-        showHideAnimationType: "fade",
-        wheelToZoom: true,
-        pinchToClose: true,
-        closeOnVerticalDrag: true,
-        paddingFn: function () { return { top: 56, bottom: 120, left: 0, right: 0 }; }
-      });
-      pswp.on("uiRegister", function () {
-        pswp.ui.registerElement({
-          name: "caption", order: 9, isButton: false, appendTo: "wrapper",
-          onInit: function (el, pswp) {
-            el.className = "pswp-caption";
-            pswp.on("change", function () {
-              el.innerHTML = captionHTML(pswp.currSlide.data.item);
-            });
-          }
-        });
-        pswp.ui.registerElement({
-          name: "share", order: 8, isButton: true, appendTo: "bar",
-          html: "Partager",
-          onClick: function () {
-            var item = pswp.currSlide.data.item;
-            var data = { title: "Garanse — " + item.quote,
-                         url: location.origin + item.url };
-            if (navigator.share) navigator.share(data).catch(function () {});
-            else if (navigator.clipboard) navigator.clipboard.writeText(data.url);
-          }
-        });
-      });
-      pswp.on("change", function () {
-        state.viewerIndex = pswp.currIndex;
-        var item = state.filtered[pswp.currIndex];
-        if (item) history.replaceState({ viewer: pswp.currIndex }, "", item.url);
-      });
-      pswp.on("close", function () {
-        pswp = null;
-        if (history.state && "viewer" in history.state) history.back();
-        if (state.lastFocus) state.lastFocus.focus();
-      });
-      history.pushState({ viewer: index }, "", state.filtered[index].url);
-      pswp.init();
-    }).catch(function () {
-      // CDN injoignable : la carte reste un lien vers la page toile.
-      location.href = state.filtered[index].url;
-    });
+    viewer.hidden = false;
+    document.body.style.overflow = "hidden";
+    history.pushState({ viewer: index }, "", state.filtered[index].url + location.search);
+    renderViewer();
+    $("viewer-close").focus();
+    try {
+      var hintCount = parseInt(localStorage.getItem("garanse-swipe-hint") || "0", 10);
+      if (hintCount < 3) {
+        $("viewer-hint").hidden = false;
+        localStorage.setItem("garanse-swipe-hint", String(hintCount + 1));
+        setTimeout(function () { $("viewer-hint").hidden = true; }, 4000);
+      }
+    } catch (e) { $("viewer-hint").hidden = false; }
   }
-  function closeViewer() { if (pswp) pswp.close(); }
+  function closeViewer(fromPop) {
+    viewer.hidden = true;
+    document.body.style.overflow = "";
+    if (!fromPop) history.back();
+    if (state.lastFocus) state.lastFocus.focus();
+  }
   addEventListener("popstate", function (event) {
-    if (pswp && !(event.state && "viewer" in event.state)) pswp.close();
+    if (!viewer.hidden && !(event.state && "viewer" in event.state)) {
+      closeViewer(true);
+    }
   });
   function canStep(step) {
     var n = state.viewerIndex + step;
@@ -531,14 +465,13 @@
   });
   $("viewer-prev").addEventListener("click", function () { stepViewer(-1); });
   $("viewer-next").addEventListener("click", function () { stepViewer(1); });
-  // Garder les filtres actifs : les liens toile emportent la query courante.
   grid.addEventListener("click", function (event) {
     var link = event.target.closest("[data-open-artwork]");
-    if (!link) return;
-    var params = new URLSearchParams(location.search);
-    params.delete("direction");
-    var qs = params.toString();
-    if (qs) link.href = link.pathname + "?" + qs;
+    if (!link || !state.items) return;
+    var index = state.filtered.findIndex(function (i) { return i.slug === link.dataset.openArtwork; });
+    if (index < 0) return;
+    event.preventDefault();
+    openViewer(index);
   });
   document.addEventListener("keydown", function (event) {
     if (!viewer.hidden && event.key === "Tab") {
