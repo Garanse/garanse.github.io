@@ -432,7 +432,7 @@
       renderViewer();
     }, 330);
   }
-  $("viewer-close").addEventListener("click", closeViewer);
+  $("viewer-close").addEventListener("click", function () { closeViewer(); });
   $("viewer-share").addEventListener("click", function () {
     var item = state.filtered[state.viewerIndex];
     if (!item) return;
