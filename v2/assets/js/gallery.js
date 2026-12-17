@@ -133,36 +133,10 @@
 
 
   function renderPills() {
-    var host = $("active-pills");
-    if (!host) return;
-    var pills = [];
-    GROUPS.forEach(function (g) {
-      state.filters[g[0]].forEach(function (v) {
-        pills.push({ group: g[0], value: v, text: label(g[0], v) });
-      });
-    });
-    if (state.q) pills.push({ group: "q", value: state.q, text: "« " + state.q + " »" });
-    host.hidden = pills.length === 0;
-    host.innerHTML = pills.map(function (pill) {
-      return '<button type="button" class="active-pill" data-pill-group="' + pill.group +
-        '" data-pill-value="' + esc(pill.value) + '">' + esc(pill.text) +
-        ' <span aria-hidden="true">✕</span></button>';
-    }).join("");
+    var active = GROUPS.some(function (g) { return state.filters[g[0]].length; }) || !!state.q;
     var reset = $("filters-reset-desktop");
-    if (reset) reset.hidden = pills.length === 0;
+    if (reset) reset.hidden = !active;
   }
-  $("active-pills").addEventListener("click", function (event) {
-    var pill = event.target.closest("[data-pill-group]");
-    if (!pill) return;
-    if (pill.dataset.pillGroup === "q") {
-      state.q = ""; if (searchInput) searchInput.value = "";
-    } else {
-      var list = state.filters[pill.dataset.pillGroup];
-      var i = list.indexOf(pill.dataset.pillValue);
-      if (i >= 0) list.splice(i, 1);
-    }
-    refreshChips(); applyFilters();
-  });
   $("sort-select").addEventListener("change", function (event) {
     ensureData();
     state.sort = event.target.value;
@@ -473,7 +447,7 @@
         });
         pswp.ui.registerElement({
           name: "share", order: 8, isButton: true, appendTo: "bar",
-          html: "⤴ Partager",
+          html: "Partager",
           onClick: function () {
             var item = pswp.currSlide.data.item;
             var data = { title: "Garanse — " + item.quote,

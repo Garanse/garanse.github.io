@@ -446,3 +446,4 @@ a.colorchip { text-decoration: none; color: inherit; }
 .pswp-quote span { font-style: normal; color: var(--ink-muted); }
 .pswp-meta { color: var(--ink-muted); margin: .25rem 0 0; }
 .pswp-cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: .6rem; padding: .4rem 1.4rem; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; border-radius: var(--radius); }
+.search input { padding-left: 2.6rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b675f' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.8-3.8'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: .8rem center; background-size: 1.15rem; }
