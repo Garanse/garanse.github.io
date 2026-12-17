@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fr" data-direction="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garanse — Peintures à l'huile sur toile</title>
+<meta name="description" content="Galerie des peintures à l&#39;huile sur toile de Garanse : filtrer par disponibilité, couleur, format et prix, ou rechercher une citation.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://garanse.github.io/v2/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Garanse">
+<meta property="og:description" content="Galerie des peintures à l&#39;huile sur toile de Garanse : filtrer par disponibilité, couleur, format et prix, ou rechercher une citation.">
+<meta property="og:url" content="https://garanse.github.io/v2/">
+
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="/v2/assets/css/main.css">
+<script>
+/* Direction visuelle : appliquée avant le premier rendu (pas de flash).
+   ?direction=N prime, sinon choix mémorisé, sinon direction 1.
+   Sélecteur retiré au cutover : ne garder que la direction choisie. */
+(function () {
+  var valid = ["1", "9", "11", "12", "14"];
+  var d = new URLSearchParams(location.search).get("direction");
+  if (!valid.includes(d)) {
+    try { d = localStorage.getItem("garanse-direction"); } catch (e) { d = null; }
+  }
+  if (!valid.includes(d)) d = "1";
+  document.documentElement.dataset.direction = d;
+})();
+</script>
+
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <a class="brand" href="/v2/">Garanse</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+    <span aria-hidden="true">☰</span>
+  </button>
+  <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+    <a href="/v2/" aria-current="page">Galerie</a>
+    <a href="/v2/ateliers/">Ateliers</a>
+    <a href="/v2/expos/">Expos</a>
+    <a href="/v2/a-propos/">À propos</a>
+    <a href="/v2/contact/">Contact</a>
+  </nav>
+</header>
+
+<main id="contenu">
+<section class="gallery-head">
+  <h1>Galerie</h1>
+  <p class="lede">Peintures à l'huile sur toile — chaque toile porte une citation.</p>
+</section>
+
+<div class="toolbar" id="toolbar">
+  <label class="search">
+    <span class="visually-hidden">Rechercher une toile, une citation, un auteur</span>
+    <input type="search" id="search-input" placeholder="Rechercher…" autocomplete="off">
+  </label>
+  <button type="button" id="filters-open" class="toolbar-btn" aria-expanded="false" aria-controls="filters-panel">
+    Filtres<span id="filters-count"></span>
+  </button>
+  <div class="filters-desktop" id="filters-desktop" aria-label="Filtres"></div>
+  <div class="view-toggle" role="group" aria-label="Mode d'affichage">
+    <button type="button" id="view-grid" aria-pressed="true">Grille</button>
+    <button type="button" id="view-slideshow" aria-pressed="false">Diaporama</button>
+  </div>
+</div>
+
+<div class="filters-sheet" id="filters-sheet" hidden>
+  <div class="filters-scrim" data-close-filters></div>
+  <div class="filters-panel" id="filters-panel" role="dialog" aria-modal="true" aria-label="Filtres">
+    <div class="filters-panel-head">
+      <strong>Filtres</strong>
+      <button type="button" class="toolbar-btn" data-close-filters aria-label="Fermer les filtres">✕</button>
+    </div>
+    <div id="filters-mobile"></div>
+    <div class="filters-panel-foot">
+      <button type="button" id="filters-reset" class="toolbar-btn">Réinitialiser</button>
+      <button type="button" id="filters-apply" class="toolbar-btn primary" data-close-filters>Voir les toiles</button>
+    </div>
+  </div>
+</div>
+
+<p class="counter" id="counter" aria-live="polite"></p>
+
+<section id="results">
+  <div class="grid" id="gallery-grid">
+    
+      
+
+
+<article class="card">
+  <a class="card-link" href="/v2/2026/12/17/2023-01-05-il-faut-apprendre-a-rester-serein/" data-open-artwork="">
+    <span class="card-frame">
+      <img class="card-img"
+           src="/v2/assets/images/480/.jpg"
+           srcset="/v2/assets/images/240/.jpg 240w,
+                   /v2/assets/images/360/.jpg 360w,
+                   /v2/assets/images/480/.jpg 480w,
+                   /v2/assets/images/720/.jpg 720w"
+           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+           alt="Peinture huile sur toile,  cm"
+           fetchpriority="high" decoding="async">
+    </span>
+    <span class="card-caption">
+      <span class="quote">«  »</span>
+      
+      <span class="meta">Huile sur toile ·
+         cm
+         · <span class="status-sold">Vendue</span>
+      </span>
+    </span>
+  </a>
+</article>
+
+    
+      
+
+
+<article class="card">
+  <a class="card-link" href="/v2/2026/11/25/la-joie-souffle/" data-open-artwork="la-joie-souffle">
+    <span class="card-frame">
+      <img class="card-img"
+           src="/v2/assets/images/480/20261125-70x100.jpg"
+           srcset="/v2/assets/images/240/20261125-70x100.jpg 240w,
+                   /v2/assets/images/360/20261125-70x100.jpg 360w,
+                   /v2/assets/images/480/20261125-70x100.jpg 480w,
+                   /v2/assets/images/720/20261125-70x100.jpg 720w"
+           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+           alt="Peinture huile sur toile, 70x100 cm"
+           loading="lazy" decoding="async">
+    </span>
+    <span class="card-caption">
+      <span class="quote">« La joie souffle sur les bourgeons, et les fleurs éclosent. »</span>
+      <span class="quote-author">— Friedrich Schiller</span>
+      <span class="meta">Huile sur toile ·
+        70×100 cm
+         · 1100 €
+      </span>
+    </span>
+  </a>
+</article>
+
+    
+      
+
+
+<article class="card">
+  <a class="card-link" href="/v2/2026/11/24/la-mer-n-est-que-mouvement/" data-open-artwork="la-mer-n-est-que-mouvement">
+    <span class="card-frame">
+      <img class="card-img"
+           src="/v2/assets/images/480/20261124-60x60.jpg"
+           srcset="/v2/assets/images/240/20261124-60x60.jpg 240w,
+                   /v2/assets/images/360/20261124-60x60.jpg 360w,
+                   /v2/assets/images/480/20261124-60x60.jpg 480w,
+                   /v2/assets/images/720/20261124-60x60.jpg 720w"
+           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+           alt="Peinture huile sur toile, 60x60 cm"
+           loading="lazy" decoding="async">
+    </span>
+    <span class="card-caption">
+      <span class="quote">« La mer n'est que mouvement et amour ; c'est l'infini vivant. »</span>
+      <span class="quote-author">— Jules Verne</span>
+      <span class="meta">Huile sur toile ·
+        60×60 cm
+         · 650 €
+      </span>
+    </span>
+  </a>
+</article>
+
+    
+      
+
+
+<article class="card">
+  <a class="card-link" href="/v2/2026/11/21/il-y-a-des-etres/" data-open-artwork="il-y-a-des-etres">
+    <span class="card-frame">
+      <img class="card-img"
+           src="/v2/assets/images/480/20261121-60x60.jpg"
+           srcset="/v2/assets/images/240/20261121-60x60.jpg 240w,
+                   /v2/assets/images/360/20261121-60x60.jpg 360w,
+                   /v2/assets/images/480/20261121-60x60.jpg 480w,
+                   /v2/assets/images/720/20261121-60x60.jpg 720w"
+           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+           alt="Peinture huile sur toile, 60x60 cm"
+           loading="lazy" decoding="async">
+    </span>
+    <span class="card-caption">
+      <span class="quote">« Il y a des êtres qui font d'un soleil une simple tache jaune, mais il y en a aussi qui font d'une simple tache jaune un véritable soleil. »</span>
+      <span class="quote-author">— Pablo Picasso</span>
+      <span class="meta">Huile sur toile ·
+        60×60 cm
+         · 650 €
+      </span>
+    </span>
+  </a>
+</article>
+
+    
+      
+
+
+<article class="card">
+  <a class="card-link" href="/v2/2026/10/21/l-energie-est-une/" data-open-artwork="l-energie-est-une-">
+    <span class="card-frame">
+      <img class="card-img"
+           src="/v2/assets/images/480/20261021-60x60.jpg"
+           srcset="/v2/assets/images/240/20261021-60x60.jpg 240w,
+                   /v2/assets/images/360/20261021-60x60.jpg 360w,
+                   /v2/assets/images/480/20261021-60x60.jpg 480w,
+                   /v2/assets/images/720/20261021-60x60.jpg 720w"
+           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+           alt="Peinture huile sur toile, 60x60 cm"
+           loading="lazy" decoding="async">
+    </span>
+    <span class="card-caption">
+      <span class="quote">« L’énergie est une joie éternelle. »</span>
+      <span class="quote-author">— William Blake</span>
+      <span class="meta">Huile sur toile ·
+        60×60 cm
+         · <span class="status-sold">Vendue</span>
+      </span>
+    </span>
+  </a>
+</article>
+
+    
+      
+
+
+<article class="card">
+  <a class="card-link" href="/v2/2026/10/13/a-fleur-d-eau/" data-open-artwork="a-fleur-d-eau">
+    <span class="card-frame">
+      <img class="card-img"
+           src="/v2/assets/images/480/20261013-70x70.jpg"
+           srcset="/v2/assets/images/240/20261013-70x70.jpg 240w,
+                   /v2/assets/images/360/20261013-70x70.jpg 360w,
+                   /v2/assets/images/480/20261013-70x70.jpg 480w,
+                   /v2/assets/images/720/20261013-70x70.jpg 720w"
+           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+           alt="Peinture huile sur toile, 70x70 cm"
+           loading="lazy" decoding="async">
+    </span>
+    <span class="card-caption">
+      <span class="quote">« A fleur d'eau comme à fleur de peauLes frissons courent. »</span>
+      <span class="quote-author">— Maurice Rollinat</span>
+      <span class="meta">Huile sur toile ·
+        70×70 cm
+         · 750 €
+      </span>
+    </span>
+  </a>
+</article>
+
+    
+      
+
+
+<article class="card">
+  <a class="card-link" href="/v2/2026/10/12/s-enivrer-de-parfums/" data-open-artwork="s-enivrer-de-parfums">
+    <span class="card-frame">
+      <img class="card-img"
+           src="/v2/assets/images/480/20261012-20x20.jpg"
+           srcset="/v2/assets/images/240/20261012-20x20.jpg 240w,
+                   /v2/assets/images/360/20261012-20x20.jpg 360w,
+                   /v2/assets/images/480/20261012-20x20.jpg 480w,
+                   /v2/assets/images/720/20261012-20x20.jpg 720w"
+           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+           alt="Peinture huile sur toile, 20x20 cm"
+           loading="lazy" decoding="async">
+    </span>
+    <span class="card-caption">
+      <span class="quote">« S’enivrer de parfums, de lumière et d’azur »</span>
+      <span class="quote-author">— Alphonse de Lamartine</span>
+      <span class="meta">Huile sur toile ·
+        20×20 cm
+         · <span class="status-sold">Vendue</span>
+      </span>
+    </span>
+  </a>
+</article>
+
+    
+      
+
+
+<article class="card">
+  <a class="card-link" href="/v2/2026/10/12/la-lumiere-dans-la-nature/" data-open-artwork="la-lumiere-dans-la-nature">
+    <span class="card-frame">
+      <img class="card-img"
+           src="/v2/assets/images/480/20261012-20x20B.jpg"
+           srcset="/v2/assets/images/240/20261012-20x20B.jpg 240w,
+                   /v2/assets/images/360/20261012-20x20B.jpg 360w,
+                   /v2/assets/images/480/20261012-20x20B.jpg 480w,
+                   /v2/assets/images/720/20261012-20x20B.jpg 720w"
+           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+           alt="Peinture huile sur toile, 20x20 cm"
+           loading="lazy" decoding="async">
+    </span>
+    <span class="card-caption">
+      <span class="quote">« La lumière dans la Nature crée le mouvement des couleurs. »</span>
+      <span class="quote-author">— Robert Delaunay</span>
+      <span class="meta">Huile sur toile ·
+        20×20 cm
+         · <span class="status-sold">Vendue</span>
+      </span>
+    </span>
+  </a>
+</article>
+
+    
+      
+
+
+<article class="card">
+  <a class="card-link" href="/v2/2026/10/07/nous-n-avons-bientot/" data-open-artwork="nous-n-avons-bientot-">
+    <span class="card-frame">
+      <img class="card-img"
+           src="/v2/assets/images/480/20261007-30x30.jpg"
+           srcset="/v2/assets/images/240/20261007-30x30.jpg 240w,
+                   /v2/assets/images/360/20261007-30x30.jpg 360w,
+                   /v2/assets/images/480/20261007-30x30.jpg 480w,
+                   /v2/assets/images/720/20261007-30x30.jpg 720w"
+           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+           alt="Peinture huile sur toile, 30x30 cm"
+           loading="lazy" decoding="async">
+    </span>
+    <span class="card-caption">
+      <span class="quote">« Nous n'avons bientôt plus que le ciel et les flots pour horizon. »</span>
+      <span class="quote-author">— Alphonse de Lamartine</span>
+      <span class="meta">Huile sur toile ·
+        30×30 cm
+         · 300 €
+      </span>
+    </span>
+  </a>
+</article>
+
+    
+      
+
+
+<article class="card">
+  <a class="card-link" href="/v2/2026/10/06/le-papillon-fleur-sans-tige/" data-open-artwork="le-papillon-fleur-sans-tige">
+    <span class="card-frame">
+      <img class="card-img"
+           src="/v2/assets/images/480/20261006-81x100B.jpg"
+           srcset="/v2/assets/images/240/20261006-81x100B.jpg 240w,
+                   /v2/assets/images/360/20261006-81x100B.jpg 360w,
+                   /v2/assets/images/480/20261006-81x100B.jpg 480w,
+                   /v2/assets/images/720/20261006-81x100B.jpg 720w"
+           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+           alt="Peinture huile sur toile, 81x100 cm"
+           loading="lazy" decoding="async">
+    </span>
+    <span class="card-caption">
+      <span class="quote">« Le papillon, fleur sans tige, Qui voltige, Que l’on cueille en un réseau, Dans la nature infinie, Harmonie, Entre la plante et l’oiseau ! »</span>
+      <span class="quote-author">— Gérard de Nerval</span>
+      <span class="meta">Huile sur toile ·
+        81×100 cm
+         · 1200 €
+      </span>
+    </span>
+  </a>
+</article>
+
+    
+      
+
+
+<article class="card">
+  <a class="card-link" href="/v2/2026/10/02/les-hommes-cherchent-la-lumiere/" data-open-artwork="les-hommes-cherchent-la-lumiere">
+    <span class="card-frame">
+      <img class="card-img"
+           src="/v2/assets/images/480/20261002-70x100.jpg"
+           srcset="/v2/assets/images/240/20261002-70x100.jpg 240w,
+                   /v2/assets/images/360/20261002-70x100.jpg 360w,
+                   /v2/assets/images/480/20261002-70x100.jpg 480w,
+                   /v2/assets/images/720/20261002-70x100.jpg 720w"
+           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+           alt="Peinture huile sur toile, 70x100 cm"
+           loading="lazy" decoding="async">
+    </span>
+    <span class="card-caption">
+      <span class="quote">« Les hommes cherchent la lumière dans un jardin fragile où frissonnent les couleurs. »</span>
+      <span class="quote-author">— Jean Tardieu</span>
+      <span class="meta">Huile sur toile ·
+        70×100 cm
+         · <span class="status-sold">Vendue</span>
+      </span>
+    </span>
+  </a>
+</article>
+
+    
+      
+
+
+<article class="card">
+  <a class="card-link" href="/v2/2026/10/02/la-couleur-est-un-besoin/" data-open-artwork="la-couleur-est-un-besoin">
+    <span class="card-frame">
+      <img class="card-img"
+           src="/v2/assets/images/480/20261002-30x30.jpg"
+           srcset="/v2/assets/images/240/20261002-30x30.jpg 240w,
+                   /v2/assets/images/360/20261002-30x30.jpg 360w,
+                   /v2/assets/images/480/20261002-30x30.jpg 480w,
+                   /v2/assets/images/720/20261002-30x30.jpg 720w"
+           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+           alt="Peinture huile sur toile, 30x30 cm"
+           loading="lazy" decoding="async">
+    </span>
+    <span class="card-caption">
+      <span class="quote">« La couleur est un besoin naturel comme l’eau et le feu. »</span>
+      <span class="quote-author">— Fernand Léger</span>
+      <span class="meta">Huile sur toile ·
+        30×30 cm
+         · 300 €
+      </span>
+    </span>
+  </a>
+</article>
+
+    
+      
+
+
+<article class="card">
+  <a class="card-link" href="/v2/2026/10/02/dans-un-grain-de-sable/" data-open-artwork="dans-un-grain-de-sable">
+    <span class="card-frame">
+      <img class="card-img"
+           src="/v2/assets/images/480/20261002-22x27.jpg"
+           srcset="/v2/assets/images/240/20261002-22x27.jpg 240w,
+                   /v2/assets/images/360/20261002-22x27.jpg 360w,
+                   /v2/assets/images/480/20261002-22x27.jpg 480w,
+                   /v2/assets/images/720/20261002-22x27.jpg 720w"
+           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+           alt="Peinture huile sur toile, 22x27 cm"
+           loading="lazy" decoding="async">
+    </span>
+    <span class="card-caption">
+      <span class="quote">« Dans un grain de sable voir un monde, dans chaque fleur des champs le Paradis. »</span>
+      <span class="quote-author">— William Blake</span>
+      <span class="meta">Huile sur toile ·
+        22×27 cm
+         · 180 €
+      </span>
+    </span>
+  </a>
+</article>
+
+    
+      
+
+
+<article class="card">
+  <a class="card-link" href="/v2/2026/09/30/les-fleurs-sont-des-cris/" data-open-artwork="les-fleurs-sont-des-cris">
+    <span class="card-frame">
+      <img class="card-img"
+           src="/v2/assets/images/480/20260930-22x27.jpg"
+           srcset="/v2/assets/images/240/20260930-22x27.jpg 240w,
+                   /v2/assets/images/360/20260930-22x27.jpg 360w,
+                   /v2/assets/images/480/20260930-22x27.jpg 480w,
+                   /v2/assets/images/720/20260930-22x27.jpg 720w"
+           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+           alt="Peinture huile sur toile, 22x27 cm"
+           loading="lazy" decoding="async">
+    </span>
+    <span class="card-caption">
+      <span class="quote">« Les fleurs sont des cris de toutes les couleurs. »</span>
+      <span class="quote-author">— Christian Bobin</span>
+      <span class="meta">Huile sur toile ·
+        22×27 cm
+         · <span class="status-sold">Vendue</span>
+      </span>
+    </span>
+  </a>
+</article>
+
+    
+      
+
+
+<article class="card">
+  <a class="card-link" href="/v2/2026/09/30/il-y-a-une-force-cachee/" data-open-artwork="il-y-a-une-force-cachee">
+    <span class="card-frame">
+      <img class="card-img"
+           src="/v2/assets/images/480/20260930-30x30.jpg"
+           srcset="/v2/assets/images/240/20260930-30x30.jpg 240w,
+                   /v2/assets/images/360/20260930-30x30.jpg 360w,
+                   /v2/assets/images/480/20260930-30x30.jpg 480w,
+                   /v2/assets/images/720/20260930-30x30.jpg 720w"
+           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+           alt="Peinture huile sur toile, 30x30 cm"
+           loading="lazy" decoding="async">
+    </span>
+    <span class="card-caption">
+      <span class="quote">« Il y a une force cachée dans la nature qui pousse chaque feuille, chaque couleur à s'affirmer malgré l'ombre. »</span>
+      <span class="quote-author">— Victor Hugo</span>
+      <span class="meta">Huile sur toile ·
+        30×30 cm
+         · 300 €
+      </span>
+    </span>
+  </a>
+</article>
+
+    
+      
+
+
+<article class="card">
+  <a class="card-link" href="/v2/2026/09/22/le-reflet-est-pour-les-couleurs/" data-open-artwork="le-reflet-est-pour-les-couleurs">
+    <span class="card-frame">
+      <img class="card-img"
+           src="/v2/assets/images/480/20260922-92x73.jpg"
+           srcset="/v2/assets/images/240/20260922-92x73.jpg 240w,
+                   /v2/assets/images/360/20260922-92x73.jpg 360w,
+                   /v2/assets/images/480/20260922-92x73.jpg 480w,
+                   /v2/assets/images/720/20260922-92x73.jpg 720w"
+           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+           alt="Peinture huile sur toile, 92x73 cm"
+           loading="lazy" decoding="async">
+    </span>
+    <span class="card-caption">
+      <span class="quote">« Le reflet est pour les couleurs ce que l'écho est pour les sons. »</span>
+      <span class="quote-author">— Joseph Joubert</span>
+      <span class="meta">Huile sur toile ·
+        92×73 cm
+         · 950 €
+      </span>
+    </span>
+  </a>
+</article>
+
+    
+  </div>
+  <p class="empty-state" id="empty-state" hidden>Aucune toile ne correspond à ces critères.
+    <button type="button" id="empty-reset" class="toolbar-btn">Réinitialiser les filtres</button>
+  </p>
+  <div id="scroll-sentinel" aria-hidden="true"></div>
+  <p class="more-wrap"><button type="button" id="more-btn" class="toolbar-btn" hidden>Voir plus d'œuvres</button></p>
+  <noscript>
+    <p>La recherche et les filtres demandent JavaScript.
+       <a href="/v2/galerie/toutes/">Voir toutes les toiles</a>.</p>
+  </noscript>
+</section>
+
+<section id="slideshow" class="slideshow" hidden aria-label="Diaporama">
+  <div class="slideshow-stage" data-swipe>
+    <img id="slideshow-img" alt="">
+  </div>
+  <div class="slideshow-fiche" id="slideshow-fiche"></div>
+  <div class="slideshow-controls">
+    <button type="button" id="slideshow-prev" aria-label="Toile précédente">←</button>
+    <span id="slideshow-counter" aria-live="polite"></span>
+    <button type="button" id="slideshow-next" aria-label="Toile suivante">→</button>
+  </div>
+</section>
+
+<div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-label="Toile en plein écran">
+  <button type="button" id="viewer-close" class="viewer-close" aria-label="Fermer">✕</button>
+  <button type="button" id="viewer-prev" class="viewer-nav prev" aria-label="Toile précédente">←</button>
+  <div class="viewer-stage" data-swipe>
+    <img id="viewer-img" alt="">
+  </div>
+  <div class="viewer-fiche" id="viewer-fiche"></div>
+  <button type="button" id="viewer-next" class="viewer-nav next" aria-label="Toile suivante">→</button>
+</div>
+
+<button type="button" id="back-top" class="back-top" hidden aria-label="Retour en haut">↑</button>
+
+</main>
+<footer class="site-footer">
+  <p>Garanse — peinture à l'huile sur toile, atelier à Cangey.</p>
+  <p>
+    <a href="mailto:annegaranse@gmail.com">annegaranse@gmail.com</a> ·
+    <a href="https://www.instagram.com/annegaranse/" rel="noopener">Instagram @annegaranse</a>
+  </p>
+</footer>
+
+
+<div class="direction-selector">
+  <button type="button" class="direction-toggle" aria-expanded="false" aria-controls="direction-list">
+    Version <span class="direction-current">1</span>
+  </button>
+  <div id="direction-list" class="direction-list" hidden role="group" aria-label="Choisir une version visuelle">
+    <button type="button" data-set-direction="1">1 · White Cube</button>
+    <button type="button" data-set-direction="9">9 · Éditoriale</button>
+    <button type="button" data-set-direction="11">11 · Frise</button>
+    <button type="button" data-set-direction="12">12 · Cartels</button>
+    <button type="button" data-set-direction="14">14 · Mosaïque</button>
+  </div>
+</div>
+
+<script src="/v2/assets/js/direction.js" defer></script>
+<script src="/v2/assets/js/gallery.js" defer></script>
+</body>
+</html>

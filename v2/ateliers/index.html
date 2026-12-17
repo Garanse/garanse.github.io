@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr" data-direction="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ateliers — Garanse</title>
+<meta name="description" content="Atelier de lâcher-prise de Garanse à Cangey : peinture intuitive, en solo ou en duo, bons cadeaux.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://garanse.github.io/v2/ateliers/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ateliers">
+<meta property="og:description" content="Atelier de lâcher-prise de Garanse à Cangey : peinture intuitive, en solo ou en duo, bons cadeaux.">
+<meta property="og:url" content="https://garanse.github.io/v2/ateliers/">
+
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="/v2/assets/css/main.css">
+<script>
+/* Direction visuelle : appliquée avant le premier rendu (pas de flash).
+   ?direction=N prime, sinon choix mémorisé, sinon direction 1.
+   Sélecteur retiré au cutover : ne garder que la direction choisie. */
+(function () {
+  var valid = ["1", "9", "11", "12", "14"];
+  var d = new URLSearchParams(location.search).get("direction");
+  if (!valid.includes(d)) {
+    try { d = localStorage.getItem("garanse-direction"); } catch (e) { d = null; }
+  }
+  if (!valid.includes(d)) d = "1";
+  document.documentElement.dataset.direction = d;
+})();
+</script>
+
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <a class="brand" href="/v2/">Garanse</a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+    <span aria-hidden="true">☰</span>
+  </button>
+  <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+    <a href="/v2/">Galerie</a>
+    <a href="/v2/ateliers/" aria-current="page">Ateliers</a>
+    <a href="/v2/expos/">Expos</a>
+    <a href="/v2/a-propos/">À propos</a>
+    <a href="/v2/contact/">Contact</a>
+  </nav>
+</header>
+
+<main id="contenu">
+<article class="page">
+  <h1>Ateliers</h1>
+  <!-- Contenu réel repris de ateliers.markdown (v1) le 17/12/2026 :
+     tarifs 55 € solo / 50 € duo confirmés. Photo DSC_1099 de la v1
+     non reprise (image hors synchro fullsize) — à rajouter si voulu. -->
+
+<h2 id="atelier-de-lâcher-prise-chez-garanse">Atelier de lâcher-prise chez Garanse</h2>
+
+<p>Vous avez envie de vivre une nouvelle expérience ? D’exprimer vos
+émotions en couleur ? De prendre du temps pour vous ?</p>
+
+<p>En solo ou en duo, en couple, entre ami(e)s, parent/enfant, venez
+participer à un atelier de lâcher-prise ! Nul besoin d’avoir déjà
+touché un pinceau. Tout le matériel est fourni sur place !</p>
+
+<p>J’accompagne également les personnes qui pratiquent la peinture
+figurative et qui souhaitent tenter l’expérience de la peinture
+intuitive. Alors laissez-vous tenter par l’aventure ! Vous serez
+agréablement surpris·es par les bienfaits de cette pratique !</p>
+
+<h3 id="durée-de-latelier">Durée de l’atelier</h3>
+
+<ul>
+  <li>2 heures</li>
+</ul>
+
+<h3 id="tarifs">Tarifs</h3>
+
+<ul>
+  <li>55 €/personne en individuel</li>
+  <li>50 €/personne en duo</li>
+  <li>Possibilité d’offrir des bons <strong>« Atelier Cadeau »</strong></li>
+</ul>
+
+<h3 id="lieux">Lieux</h3>
+
+<p>Les ateliers se déroulent dans mon propre atelier au 21, rue de
+Monteaux à Cangey, en Indre-et-Loire (à 10 minutes d’Amboise).</p>
+
+<h3 id="réservation">Réservation</h3>
+
+<p>Possibilités : du lundi au samedi, en journée ou en soirée, en
+fonction de vos disponibilités.</p>
+
+<p>Pour réserver ou offrir un atelier, écrivez à
+<a href="mailto:annegaranse@gmail.com?subject=Atelier%20de%20l%C3%A2cher-prise">annegaranse@gmail.com</a>
+ou appelez le 06 63 77 80 84.</p>
+
+<blockquote>
+  <p>Superbe expérience ! Merci, merci beaucoup Garanse. Pas de mots pour
+exprimer mon bien-être depuis !</p>
+
+  <p>— Marie-Paule Lebourgeois</p>
+</blockquote>
+
+</article>
+
+</main>
+<footer class="site-footer">
+  <p>Garanse — peinture à l'huile sur toile, atelier à Cangey.</p>
+  <p>
+    <a href="mailto:annegaranse@gmail.com">annegaranse@gmail.com</a> ·
+    <a href="https://www.instagram.com/annegaranse/" rel="noopener">Instagram @annegaranse</a>
+  </p>
+</footer>
+
+
+<div class="direction-selector">
+  <button type="button" class="direction-toggle" aria-expanded="false" aria-controls="direction-list">
+    Version <span class="direction-current">1</span>
+  </button>
+  <div id="direction-list" class="direction-list" hidden role="group" aria-label="Choisir une version visuelle">
+    <button type="button" data-set-direction="1">1 · White Cube</button>
+    <button type="button" data-set-direction="9">9 · Éditoriale</button>
+    <button type="button" data-set-direction="11">11 · Frise</button>
+    <button type="button" data-set-direction="12">12 · Cartels</button>
+    <button type="button" data-set-direction="14">14 · Mosaïque</button>
+  </div>
+</div>
+
+<script src="/v2/assets/js/direction.js" defer></script>
+
+</body>
+</html>

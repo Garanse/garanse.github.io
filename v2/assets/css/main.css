@@ -1,0 +1,262 @@
+/* Garanse v2 — fond blanc uniquement, aucun thème sombre.
+   Directions visuelles (sélecteur ?direction=N, phase /v2) :
+   1 White Cube · 9 Éditoriale asymétrique · 11 Frise ·
+   12 Cartels de musée (cadre) · 14 Mosaïque aérée.
+   Règles transversales : angles droits sur les images carrées/
+   rectangulaires (border-radius: 0), seule la toile ronde est en
+   cercle ; aucun numéro sur les toiles ; aucune barre/cadre/filet
+   autour des toiles ou textes, sauf direction 12. */
+
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #f7f6f3;
+  --ink: #1a1a1a;
+  --ink-muted: #57534e;
+  --border: #e5e2dc;
+  --accent: #1a1a1a;
+  --accent-contrast: #ffffff;
+  --status-sold: #7c2d12;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --container-max: 1480px;
+  --gap: 2rem;
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-sans); line-height: 1.5;
+}
+img { max-width: 100%; height: auto; display: block; border-radius: 0; }
+img.is-round { border-radius: 50%; aspect-ratio: 1; object-fit: cover; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 1rem; top: 1rem; background: var(--bg); padding: .5rem 1rem; z-index: 60; }
+button { font: inherit; cursor: pointer; background: none; border: 0; color: inherit; }
+.toolbar-btn, .view-toggle button, .chip {
+  min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--border);
+  border-radius: 999px; background: var(--bg);
+}
+.toolbar-btn.primary { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  .toolbar-btn:hover, .chip:hover { border-color: var(--ink); }
+  .card-link:hover .card-img { opacity: .94; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- En-tête / pied de page ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 40; background: var(--bg);
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 56px; padding: 0 1rem;
+  border-bottom: 1px solid var(--border); /* séparateur d'interface */
+}
+.brand { font-family: var(--font-serif); font-size: 1.5rem; text-decoration: none; letter-spacing: .02em; }
+.nav-toggle { min-width: 44px; min-height: 44px; font-size: 1.25rem; }
+.site-nav { display: none; }
+.site-nav.open {
+  display: flex; flex-direction: column; position: absolute;
+  top: 56px; left: 0; right: 0; background: var(--bg); padding: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.site-nav a { text-decoration: none; padding: .75rem .5rem; min-height: 44px; }
+.site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 768px) {
+  .site-header { min-height: 64px; padding: 0 2rem; }
+  .nav-toggle { display: none; }
+  .site-nav { display: flex; gap: 1.5rem; position: static; padding: 0; border: 0; }
+}
+.site-footer {
+  margin-top: 4rem; padding: 2rem 1rem; color: var(--ink-muted);
+  border-top: 1px solid var(--border); text-align: center;
+}
+main { max-width: var(--container-max); margin: 0 auto; padding: 0 1rem; }
+@media (min-width: 768px) { main { padding: 0 1.5rem; } }
+@media (min-width: 1024px) { main { padding: 0 2.5rem; } }
+.page { max-width: 46rem; margin: 2rem auto; }
+.page h1, .gallery-head h1 { font-family: var(--font-serif); font-weight: normal; }
+.lede { color: var(--ink-muted); }
+.meta { color: var(--ink-muted); font-variant-numeric: tabular-nums; font-size: .9rem; }
+.status-sold { color: var(--status-sold); }
+.quote { font-family: var(--font-serif); font-style: italic; }
+.quote-author { color: var(--ink-muted); }
+.cta {
+  display: inline-block; min-height: 44px; padding: .65rem 1.25rem;
+  background: var(--accent); color: var(--accent-contrast);
+  border-radius: 999px; text-decoration: none;
+}
+
+/* ---------- Barre d'outils, filtres ---------- */
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: .75rem; align-items: center;
+  padding: 1rem 0;
+}
+.search { flex: 1 1 12rem; }
+.search input {
+  width: 100%; min-height: 44px; padding: .5rem 1rem; font: inherit;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--bg);
+}
+.filters-desktop { display: none; }
+.view-toggle { display: flex; gap: .25rem; margin-left: auto; }
+.view-toggle button[aria-pressed="true"] { background: var(--accent); color: var(--accent-contrast); }
+@media (min-width: 1024px) {
+  #filters-open { display: none; }
+  .filters-desktop { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+  .filters-desktop label { display: flex; gap: .4rem; align-items: center; color: var(--ink-muted); font-size: .9rem; }
+  .filters-desktop select {
+    min-height: 44px; font: inherit; padding: .4rem .6rem;
+    border: 1px solid var(--border); border-radius: 999px; background: var(--bg);
+  }
+}
+/* Panneau mobile : boutons tactiles dépliés, aucun <select> natif
+   (bug constaté sur Android : le panneau se fermait au toucher). */
+.filters-sheet { position: fixed; inset: 0; z-index: 50; }
+.filters-scrim { position: absolute; inset: 0; background: rgba(26, 26, 26, .45); }
+.filters-panel {
+  position: absolute; left: 0; right: 0; bottom: 0; max-height: 88dvh;
+  overflow-y: auto; background: var(--bg); padding: 1rem 1rem 1.5rem;
+  border-radius: 16px 16px 0 0;
+}
+.filters-panel-head, .filters-panel-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+}
+.filters-panel-foot { margin-top: 1.25rem; }
+.filter-group { margin-top: 1.25rem; }
+.filter-group h3 { margin: 0 0 .5rem; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+.counter { color: var(--ink-muted); min-height: 1.5em; }
+.empty-state { text-align: center; padding: 3rem 1rem; color: var(--ink-muted); }
+.more-wrap { text-align: center; padding: 2rem 0; }
+.back-top {
+  position: fixed; right: 1rem; bottom: 4.5rem; z-index: 30;
+  width: 44px; height: 44px; border: 1px solid var(--border);
+  border-radius: 50%; background: var(--bg);
+}
+
+/* ---------- Cartes toiles (commun) ---------- */
+.card-link { text-decoration: none; display: block; }
+.card-frame { display: block; }
+.card-caption { display: block; padding-top: .75rem; }
+.card-caption .quote {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-caption .quote-author, .card-caption .meta { display: block; }
+
+/* Direction 1 — White Cube (défaut) */
+.grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem var(--gap); align-items: start; }
+@media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1280px) { html[data-direction="1"] .grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* Direction 9 — Éditoriale asymétrique : rythmes et décalages,
+   sans aucune barre. */
+html[data-direction="9"] .gallery-head h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); margin-bottom: .25rem; }
+@media (min-width: 768px) {
+  html[data-direction="9"] .grid { grid-template-columns: repeat(6, 1fr); gap: 3.5rem 2rem; }
+  html[data-direction="9"] .card { grid-column: span 3; }
+  html[data-direction="9"] .card:nth-child(4n+1) { grid-column: span 4; }
+  html[data-direction="9"] .card:nth-child(4n+2) { grid-column: span 2; margin-top: 4rem; }
+  html[data-direction="9"] .card:nth-child(4n+3) { grid-column: 2 / span 3; }
+  html[data-direction="9"] .card:nth-child(4n) { grid-column: span 2; margin-top: 2.5rem; }
+  html[data-direction="9"] .card-caption .quote { font-size: 1.15rem; }
+}
+
+/* Direction 11 — Frise : une toile par bande, légende en regard. */
+html[data-direction="11"] .grid { grid-template-columns: 1fr; gap: 4rem; max-width: 62rem; margin: 0 auto; }
+@media (min-width: 768px) {
+  html[data-direction="11"] .card-link {
+    display: grid; grid-template-columns: 3fr 2fr; gap: 2.5rem; align-items: center;
+  }
+  html[data-direction="11"] .card:nth-child(even) .card-frame { order: 2; }
+  html[data-direction="11"] .card-caption { padding-top: 0; }
+  html[data-direction="11"] .card-caption .quote { font-size: 1.35rem; -webkit-line-clamp: unset; }
+}
+
+/* Direction 12 — Cartels de musée : SEULE direction avec cadre
+   (cadre fin + passe-partout, circulaire pour la toile ronde)
+   et cartel sous filet. Aucun numéro. */
+@media (min-width: 1280px) { html[data-direction="12"] .grid { grid-template-columns: repeat(3, 1fr); } }
+html[data-direction="12"] .card-frame {
+  border: 1px solid #c9c2b4; padding: clamp(.75rem, 2.5vw, 1.5rem);
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--bg-subtle);
+}
+html[data-direction="12"] .card-frame:has(img.is-round) {
+  border-radius: 50%; aspect-ratio: 1; display: grid; place-items: center;
+}
+html[data-direction="12"] .card-caption {
+  text-align: center; padding-top: 1rem; margin-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+html[data-direction="12"] .card-caption .quote-author {
+  text-transform: uppercase; letter-spacing: .12em; font-size: .8rem;
+}
+html[data-direction="12"] .card-caption .meta { text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; }
+
+/* Direction 14 — Mosaïque aérée : quinconce, 3 colonnes max,
+   larges gouttières, jamais dense. */
+html[data-direction="14"] .grid { display: block; columns: 1; column-gap: 2.5rem; }
+html[data-direction="14"] .card { break-inside: avoid; margin-bottom: 3.4rem; }
+@media (min-width: 768px) { html[data-direction="14"] .grid { columns: 2; } }
+@media (min-width: 1100px) { html[data-direction="14"] .grid { columns: 3; } }
+
+/* ---------- Visionneuse & diaporama ---------- */
+.viewer {
+  position: fixed; inset: 0; z-index: 55; background: var(--bg);
+  display: grid; grid-template-rows: 1fr auto; overflow-y: auto;
+}
+.viewer[hidden], .slideshow[hidden] { display: none; }
+.viewer-stage, .slideshow-stage { display: grid; place-items: center; padding: 3.5rem 1rem 1rem; touch-action: pan-y; overflow: hidden; }
+.viewer-stage img, .slideshow-stage img { max-height: 72dvh; width: auto; will-change: transform; }
+.viewer-fiche, .slideshow-fiche { padding: 1rem 1.5rem 2rem; max-width: 40rem; margin: 0 auto; text-align: center; }
+.viewer-close { position: absolute; top: .5rem; right: .5rem; width: 44px; height: 44px; font-size: 1.25rem; z-index: 2; }
+.viewer-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; font-size: 1.5rem; z-index: 2;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 50%;
+}
+.viewer-nav.prev { left: .5rem; } .viewer-nav.next { right: .5rem; }
+@media (min-width: 1024px) {
+  .viewer { grid-template-rows: 1fr; grid-template-columns: 72% 28%; overflow: hidden; }
+  .viewer-stage { padding: 2rem; }
+  .viewer-stage img { max-height: 92dvh; }
+  .viewer-fiche { align-self: center; text-align: left; overflow-y: auto; max-height: 100dvh; }
+}
+.slideshow { max-width: 62rem; margin: 0 auto; }
+.slideshow-controls { display: flex; justify-content: center; align-items: center; gap: 1.5rem; padding-bottom: 2rem; }
+.slideshow-controls button { width: 44px; height: 44px; font-size: 1.5rem; border: 1px solid var(--border); border-radius: 50%; }
+
+/* ---------- Page toile, expos, listes ---------- */
+.painting-page { max-width: 72rem; margin: 2rem auto; }
+.painting-figure { margin: 0; display: grid; place-items: center; }
+.painting-img { max-height: 80dvh; width: auto; }
+html[data-direction="12"] .painting-figure {
+  border: 1px solid #c9c2b4; padding: clamp(1rem, 4vw, 2.5rem);
+}
+.painting-fiche { max-width: 40rem; margin: 1.5rem auto; text-align: center; }
+.painting-fiche .quote { font-size: 1.4rem; }
+.expo { margin-bottom: 2rem; }
+.all-works { line-height: 1.9; padding-left: 1.2rem; }
+
+/* ---------- Sélecteur de direction (phase /v2, à retirer au cutover) ---------- */
+.direction-selector { position: fixed; left: 1rem; bottom: 1rem; z-index: 45; }
+.direction-toggle {
+  min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--border);
+  border-radius: 999px; background: var(--bg); box-shadow: 0 2px 12px rgba(0,0,0,.08);
+}
+.direction-list {
+  position: absolute; bottom: 3.25rem; left: 0; display: flex;
+  flex-direction: column; min-width: 12rem; background: var(--bg);
+  border: 1px solid var(--border); border-radius: 12px; padding: .5rem;
+  box-shadow: 0 4px 24px rgba(0,0,0,.12);
+}
+.direction-list[hidden] { display: none; }
+.direction-list button { text-align: left; min-height: 44px; padding: .5rem .75rem; border-radius: 8px; }
+.direction-list button[aria-pressed="true"] { background: var(--bg-subtle); font-weight: 600; }

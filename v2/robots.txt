@@ -1,0 +1,6 @@
+# Phase de coexistence /v2 : ne pas indexer (le noindex est aussi
+# porté par chaque page). Au cutover, remplacer par l'autorisation
+# complète + la ligne Sitemap ci-dessous décommentée.
+User-agent: *
+Disallow: /
+
