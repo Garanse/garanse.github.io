@@ -458,11 +458,40 @@
       if (idx >= 0) { state.viewerIndex = idx; renderViewer(); }
       return;
     }
+    if (event.target.closest(".viewer-stage img")) { openZoom(); return; }
     var chip = event.target.closest("[data-color-filter]");
     if (!chip) return;
     state.filters.couleur = [chip.dataset.colorFilter];
     refreshChips(); applyFilters(); closeViewer();
   });
+
+  /* Zoom : PhotoSwipe sur la seule toile affichée, retour au viewer swipe. */
+  var pswpLoading = null;
+  function openZoom() {
+    var item = state.filtered[state.viewerIndex];
+    if (!item) return;
+    if (!pswpLoading) {
+      var css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe.css";
+      document.head.appendChild(css);
+      pswpLoading = import(
+        "https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe.esm.js");
+    }
+    pswpLoading.then(function (mod) {
+      var w = item.pxW || 1080;
+      var h = item.pxH || Math.round(1080 * (item.heightCm || 1) / (item.widthCm || 1));
+      var scale = Math.min(1, 1080 / Math.max(w, h));
+      var pswp = new mod.default({
+        dataSource: [{ src: item.images["1080"], width: Math.round(w * scale),
+                       height: Math.round(h * scale), alt: item.alt }],
+        index: 0, bgOpacity: 1, showHideAnimationType: "fade",
+        wheelToZoom: true, pinchToClose: true, closeOnVerticalDrag: true,
+        counter: false, arrowPrev: false, arrowNext: false
+      });
+      pswp.init();
+    }).catch(function () {});
+  }
   $("viewer-prev").addEventListener("click", function () { stepViewer(-1); });
   $("viewer-next").addEventListener("click", function () { stepViewer(1); });
   grid.addEventListener("click", function (event) {
@@ -502,47 +531,16 @@
      (touch-action: pan-y), contrôles exclus, aucun clic post-swipe. */
   (function addViewerSwipe() {
     var startX = 0, startY = 0, dx = 0, startT = 0, tracking = false, horizontal = false;
-    var pointers = {}, pinchDist = 0, pinchScale = 1, lastTap = 0, panStart = null;
     viewer.addEventListener("pointerdown", function (event) {
-      pointers[event.pointerId] = { x: event.clientX, y: event.clientY };
-      var ids = Object.keys(pointers);
-      if (ids.length === 2) { // pinch
-        tracking = false;
-        var a = pointers[ids[0]], b = pointers[ids[1]];
-        pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
-        pinchScale = zoom.scale;
-        return;
-      }
       if (animating) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
       if (event.target.closest("button, a, input, select")) return;
       tracking = true; horizontal = false;
-      if (zoom.scale > 1) {
-        panStart = { x: event.clientX, y: event.clientY, zx: zoom.x, zy: zoom.y };
-      }
       try { viewer.setPointerCapture(event.pointerId); } catch (e) {}
       startX = event.clientX; startY = event.clientY; dx = 0;
       startT = performance.now();
     });
     viewer.addEventListener("pointermove", function (event) {
-      if (pointers[event.pointerId]) {
-        pointers[event.pointerId] = { x: event.clientX, y: event.clientY };
-      }
-      var ids = Object.keys(pointers);
-      if (ids.length === 2 && pinchDist) {
-        var a = pointers[ids[0]], b = pointers[ids[1]];
-        var dist = Math.hypot(a.x - b.x, a.y - b.y);
-        zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2,
-               pinchScale * dist / pinchDist);
-        return;
-      }
-      if (zoom.scale > 1 && panStart) {
-        zoom.x = panStart.zx + event.clientX - panStart.x;
-        zoom.y = panStart.zy + event.clientY - panStart.y;
-        clampZoom();
-        applyZoom();
-        return;
-      }
       if (!tracking) return;
       dx = event.clientX - startX;
       var dy = event.clientY - startY;
@@ -555,22 +553,6 @@
       track.style.transform = "translateX(calc(-100% + " + resisted + "px))";
     });
     function end(event) {
-      delete pointers[event.pointerId];
-      if (Object.keys(pointers).length < 2) pinchDist = 0;
-      panStart = null;
-      // double-tap sur l'image : zoom x2 / retour
-      if (event.target.closest(".viewer-stage") && !horizontal &&
-          Math.abs(dx) < 10) {
-        var now = performance.now();
-        if (now - lastTap < 320) {
-          var img = currentImg();
-          if (img) img.style.transition = "transform .25s ease";
-          if (zoom.scale > 1) { zoom = { scale: 1, x: 0, y: 0 }; applyZoom(); }
-          else zoomAt(event.clientX, event.clientY, 2.5);
-          setTimeout(function () { if (img) img.style.transition = ""; }, 260);
-          lastTap = 0;
-        } else lastTap = now;
-      }
       if (!tracking) return;
       tracking = false;
       if (!horizontal) return;
