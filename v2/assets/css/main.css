@@ -365,3 +365,6 @@ html[data-direction="12"] .page h1 { letter-spacing: .26em; }
 .colorchips { display: flex; flex-wrap: wrap; gap: .45rem; margin: .8rem 0; }
 .colorchip { min-height: 44px; padding: .3rem .8rem; border: 1px solid var(--border); border-radius: 999px; background: transparent; display: inline-flex; align-items: center; gap: .45rem; }
 .colorchip .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--border); display: inline-block; }
+/* Swipe visionneuse : pan-y partout, sinon le panneau défilant
+   intercepte le geste horizontal hors de l'image (pointercancel). */
+.viewer, .viewer * { touch-action: pan-y; }

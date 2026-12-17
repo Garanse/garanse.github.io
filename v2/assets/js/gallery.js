@@ -372,6 +372,7 @@
       if (event.pointerType === "mouse" && event.button !== 0) return;
       if (event.target.closest("button, a, input, select")) return;
       tracking = true; horizontal = false;
+      try { viewer.setPointerCapture(event.pointerId); } catch (e) {}
       startX = event.clientX; startY = event.clientY; dx = 0;
       startT = performance.now();
     });
@@ -394,7 +395,7 @@
       var dt = Math.max(performance.now() - startT, 1);
       var flick = Math.abs(dx) / dt > 0.45 && Math.abs(dx) > 24;
       var step = dx < 0 ? 1 : -1;
-      if ((Math.abs(dx) > 60 || flick) && canStep(step)) {
+      if ((Math.abs(dx) > 45 || flick) && canStep(step)) {
         stepViewer(step);
       } else {
         track.style.transition = "transform .25s ease";
