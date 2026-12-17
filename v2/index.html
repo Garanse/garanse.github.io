@@ -70,7 +70,6 @@
 <main id="contenu">
 <section class="gallery-head">
   <h1>Galerie</h1>
-  <p class="lede">Peintures à l'huile sur toile — chaque toile porte une citation.</p>
 </section>
 
 <div class="toolbar" id="toolbar">
@@ -82,7 +81,6 @@
     Filtres<span id="filters-count"></span>
   </button>
   <div class="filters-desktop" id="filters-desktop" aria-label="Filtres"></div>
-  <button type="button" id="dispo-toggle" class="toolbar-btn" aria-pressed="false">Disponibles uniquement</button>
   <label class="sort-label">Trier
     <select id="sort-select">
       <option value="recent">Plus récentes</option>
@@ -579,8 +577,8 @@
   <div class="viewer-top">
     <span id="viewer-counter" aria-live="polite"></span>
     <span class="viewer-top-actions">
-      <button type="button" id="viewer-share">Partager</button>
-      <button type="button" id="viewer-close" aria-label="Fermer">✕ Fermer</button>
+      <button type="button" id="viewer-share" aria-label="Partager cette toile" title="Partager">⤴</button>
+      <button type="button" id="viewer-close" aria-label="Fermer">✕</button>
     </span>
   </div>
   <p class="viewer-hint" id="viewer-hint" hidden>← Glissez pour changer de toile →</p>

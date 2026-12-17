@@ -424,3 +424,7 @@ html[data-direction="12"] .page h1 { letter-spacing: .26em; }
 .painting-nav { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; margin-top: 2rem; }
 .painting-nav a { min-height: 44px; display: inline-flex; align-items: center; }
 a.colorchip { text-decoration: none; color: inherit; }
+.active-pills { padding: .9rem 0 .3rem; gap: .6rem; }
+.gallery-head { padding-top: .8rem; }
+.gallery-head h1 { margin-bottom: .2rem; }
+.viewer-top-actions button { font-size: 1.3rem; min-width: 48px; }

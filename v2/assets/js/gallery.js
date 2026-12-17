@@ -150,9 +150,6 @@
     }).join("");
     var reset = $("filters-reset-desktop");
     if (reset) reset.hidden = pills.length === 0;
-    var dispo = $("dispo-toggle");
-    if (dispo) dispo.setAttribute("aria-pressed",
-      state.filters.dispo.includes("disponible") ? "true" : "false");
   }
   $("active-pills").addEventListener("click", function (event) {
     var pill = event.target.closest("[data-pill-group]");
@@ -164,12 +161,6 @@
       var i = list.indexOf(pill.dataset.pillValue);
       if (i >= 0) list.splice(i, 1);
     }
-    refreshChips(); applyFilters();
-  });
-  $("dispo-toggle").addEventListener("click", function () {
-    ensureData();
-    var list = state.filters.dispo, i = list.indexOf("disponible");
-    if (i >= 0) list.splice(i, 1); else list.push("disponible");
     refreshChips(); applyFilters();
   });
   $("sort-select").addEventListener("change", function (event) {
@@ -370,6 +361,29 @@
     var panels = track.querySelectorAll(".viewer-panel");
     return panels[1] ? panels[1].querySelector("img") : null;
   }
+  function zoomAt(clientX, clientY, newScale) {
+    var img = currentImg();
+    if (!img) return;
+    newScale = Math.min(4, Math.max(1, newScale));
+    var rect = img.getBoundingClientRect();
+    var cx = rect.left + rect.width / 2 - zoom.x;
+    var cy = rect.top + rect.height / 2 - zoom.y;
+    var px = (clientX - cx - zoom.x) / zoom.scale;
+    var py = (clientY - cy - zoom.y) / zoom.scale;
+    zoom.scale = newScale;
+    zoom.x = clientX - cx - newScale * px;
+    zoom.y = clientY - cy - newScale * py;
+    clampZoom(img);
+    applyZoom();
+  }
+  function clampZoom(img) {
+    img = img || currentImg();
+    if (!img || zoom.scale <= 1) { zoom.x = 0; zoom.y = 0; return; }
+    var maxX = img.offsetWidth * (zoom.scale - 1) / 2;
+    var maxY = img.offsetHeight * (zoom.scale - 1) / 2;
+    zoom.x = Math.min(maxX, Math.max(-maxX, zoom.x));
+    zoom.y = Math.min(maxY, Math.max(-maxY, zoom.y));
+  }
   function applyZoom() {
     var img = currentImg();
     if (img) img.style.transform = "translate(" + zoom.x + "px," + zoom.y +
@@ -446,8 +460,8 @@
     if (navigator.share) { navigator.share(data).catch(function () {}); }
     else if (navigator.clipboard) {
       navigator.clipboard.writeText(data.url);
-      $("viewer-share").textContent = "Lien copié";
-      setTimeout(function () { $("viewer-share").textContent = "Partager"; }, 2000);
+      $("viewer-share").textContent = "✓";
+      setTimeout(function () { $("viewer-share").textContent = "⤴"; }, 2000);
     }
   });
   viewer.addEventListener("click", function (event) {
@@ -538,14 +552,14 @@
       if (ids.length === 2 && pinchDist) {
         var a = pointers[ids[0]], b = pointers[ids[1]];
         var dist = Math.hypot(a.x - b.x, a.y - b.y);
-        zoom.scale = Math.min(4, Math.max(1, pinchScale * dist / pinchDist));
-        if (zoom.scale === 1) { zoom.x = 0; zoom.y = 0; }
-        applyZoom();
+        zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2,
+               pinchScale * dist / pinchDist);
         return;
       }
       if (zoom.scale > 1 && panStart) {
         zoom.x = panStart.zx + event.clientX - panStart.x;
         zoom.y = panStart.zy + event.clientY - panStart.y;
+        clampZoom();
         applyZoom();
         return;
       }
@@ -569,11 +583,10 @@
           Math.abs(dx) < 10) {
         var now = performance.now();
         if (now - lastTap < 320) {
-          zoom = zoom.scale > 1 ? { scale: 1, x: 0, y: 0 }
-                                : { scale: 2, x: 0, y: 0 };
           var img = currentImg();
           if (img) img.style.transition = "transform .25s ease";
-          applyZoom();
+          if (zoom.scale > 1) { zoom = { scale: 1, x: 0, y: 0 }; applyZoom(); }
+          else zoomAt(event.clientX, event.clientY, 2.5);
           setTimeout(function () { if (img) img.style.transition = ""; }, 260);
           lastTap = 0;
         } else lastTap = now;
