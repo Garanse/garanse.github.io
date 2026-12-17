@@ -308,7 +308,7 @@
   }
   function colorChips(item) {
     if (!item.colors || !item.colors.length) return "";
-    return '<div class="colorchips">' + item.colors.map(function (c) {
+    return '<p class="colorchips-label">Voir les toiles en</p><div class="colorchips">' + item.colors.map(function (c) {
       return '<button type="button" class="colorchip" data-color-filter="' + esc(c) +
         '"><span class="dot" style="background:' + (COLOR_DOTS[c] || "#ccc") +
         '"></span>' + esc(c) + "</button>";
@@ -382,6 +382,9 @@
     track.style.transform = "translateX(-100%)";
     track.innerHTML = panelHTML(state.filtered[i - 1]) +
       panelHTML(state.filtered[i]) + panelHTML(state.filtered[i + 1]);
+    track.querySelectorAll(".viewer-panel").forEach(function (panel, idx) {
+      if (idx !== 1) { panel.setAttribute("aria-hidden", "true"); panel.inert = true; }
+    });
     $("viewer-counter").textContent = (i + 1) + " / " + state.filtered.length;
     $("viewer-prev").hidden = i <= 0;
     $("viewer-next").hidden = i >= state.filtered.length - 1;
@@ -477,6 +480,21 @@
     openViewer(index);
   });
   document.addEventListener("keydown", function (event) {
+    if (!viewer.hidden && event.key === "Tab") {
+      var focusables = viewer.querySelectorAll(
+        'button:not([hidden]), a[href], [tabindex]:not([tabindex="-1"])');
+      var list = Array.prototype.filter.call(focusables, function (el) {
+        return !el.closest('[aria-hidden="true"]') && el.offsetParent !== null;
+      });
+      if (list.length) {
+        var first = list[0], last = list[list.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault(); last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault(); first.focus();
+        }
+      }
+    }
     if (!viewer.hidden) {
       if (event.key === "Escape") closeViewer();
       if (event.key === "ArrowLeft") stepViewer(-1);

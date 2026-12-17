@@ -416,3 +416,11 @@ html[data-direction="12"] .page h1 { letter-spacing: .26em; }
 .expo-past summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-family: var(--display); font-size: 1.4rem; padding: .5rem 0; }
 .hero-img { width: 100%; max-height: 52dvh; object-fit: cover; margin: 0 0 1.4rem; }
 .atelier-cta .cta { display: flex; justify-content: center; min-height: 52px; align-items: center; border-radius: var(--radius); font-weight: 600; }
+.colorchips-label { color: var(--ink-muted); font-size: .85rem; margin: 1rem 0 .3rem; }
+.viewer-top button { min-height: 48px; padding: .5rem .8rem; }
+.painting-fiche { text-align: left; }
+.painting-fiche .quote { margin: 0; }
+.painting-fiche .cta { display: flex; justify-content: center; align-items: center; min-height: 52px; border-radius: var(--radius); font-weight: 600; }
+.painting-nav { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; margin-top: 2rem; }
+.painting-nav a { min-height: 44px; display: inline-flex; align-items: center; }
+a.colorchip { text-decoration: none; color: inherit; }
