@@ -2,7 +2,8 @@
    Filtres Disponibilité/Couleur/Format/Prix (OU dans une facette,
    ET entre facettes), recherche normalisée sans accents, compteur
    aria-live, état vide, scroll infini plafonné (3 lots auto puis
-   bouton), Grille/Diaporama, visionneuse, swipe mobile.
+   bouton), visionneuse plein écran swipe pleine page
+   (précédente/suivante préchargées, piste coulissante).
    Mobile : panneau de boutons tactiles dépliés qui reste ouvert —
    aucun <select> natif (bug Android constaté). Bureau : listes
    déroulantes. artworks.json unique, chargé paresseusement. */
@@ -32,7 +33,7 @@
   var state = {
     items: null, filtered: [], shown: 0, autoLots: 0,
     filters: { dispo: [], couleur: [], format: [], prix: [] },
-    q: "", view: "grille", viewerIndex: -1, slideIndex: 0,
+    q: "", viewerIndex: -1,
     lastFocus: null
   };
 
@@ -63,7 +64,6 @@
       state.filters[g[0]] = v ? v.split(",").filter(Boolean) : [];
     });
     state.q = p.get("q") || "";
-    state.view = p.get("vue") === "diaporama" ? "diaporama" : "grille";
     if (searchInput) searchInput.value = state.q;
   }
   function syncURL() {
@@ -73,8 +73,7 @@
       else url.searchParams.delete(g[0]);
     });
     if (state.q) url.searchParams.set("q", state.q); else url.searchParams.delete("q");
-    if (state.view === "diaporama") url.searchParams.set("vue", "diaporama");
-    else url.searchParams.delete("vue");
+    url.searchParams.delete("vue");
     history.replaceState(null, "", url);
   }
 
@@ -102,7 +101,6 @@
     grid.innerHTML = "";
     renderMore();
     updateCounter(); updateFilterCount(); syncURL();
-    if (state.view === "diaporama") { state.slideIndex = 0; renderSlide(); }
   }
   function updateCounter() {
     var n = state.filtered.length;
@@ -123,8 +121,8 @@
   /* ---------- Rendu grille (lots plafonnés) ---------- */
   function cardHTML(item) {
     var meta = esc(item.medium) + " · " + esc(item.dimensionsLabel) +
-      (item.priceEur ? " · " + item.priceEur + " €"
-                     : ' · <span class="status-sold">Vendue</span>');
+      (item.priceEur ? ' · <span class="price">' + item.priceEur + " €</span>"
+                     : ' <span class="badge sold">Vendue</span>');
     return '<article class="card"><a class="card-link" href="' + esc(item.url) +
       '" data-open-artwork="' + esc(item.slug) + '">' +
       '<span class="card-frame"><img class="card-img' + (item.round ? " is-round" : "") +
@@ -238,19 +236,7 @@
     }, 150);
   });
 
-  /* ---------- Grille / Diaporama ---------- */
-  function setView(view) {
-    state.view = view;
-    $("view-grid").setAttribute("aria-pressed", view === "grille" ? "true" : "false");
-    $("view-slideshow").setAttribute("aria-pressed", view === "diaporama" ? "true" : "false");
-    $("results").hidden = view !== "grille";
-    $("slideshow").hidden = view !== "diaporama";
-    if (view === "diaporama") renderSlide();
-    syncURL();
-  }
-  $("view-grid").addEventListener("click", function () { setView("grille"); });
-  $("view-slideshow").addEventListener("click", function () { ensureData(); setView("diaporama"); });
-
+  /* ---------- Fiche visionneuse ---------- */
   function ficheHTML(item) {
     var mail = "mailto:" + EMAIL +
       "?subject=" + encodeURIComponent("Renseignement — " + item.quote +
@@ -259,31 +245,49 @@
         location.origin + item.url + "\n");
     return '<blockquote class="quote">« ' + esc(item.quote) + " »</blockquote>" +
       (item.quoteAuthor ? '<p class="quote-author">— ' + esc(item.quoteAuthor) + "</p>" : "") +
-      '<p class="meta">' + esc(item.medium) + " · " + esc(item.dimensionsLabel) +
-      (item.priceEur ? " · " + item.priceEur + " €" : ' · <span class="status-sold">Vendue</span>') + "</p>" +
-      (item.priceEur ? '<p><a class="cta" href="' + mail + '">Se renseigner / réserver cette toile</a></p>' : "") +
-      '<p><a href="' + esc(item.url) + '">Fiche complète de la toile</a></p>';
+      '<dl class="fiche-rows">' +
+      "<div><dt>Technique</dt><dd>" + esc(item.medium) + "</dd></div>" +
+      "<div><dt>Dimensions</dt><dd>" + esc(item.dimensionsLabel) + "</dd></div>" +
+      (item.priceEur ? "<div><dt>Prix</dt><dd>" + item.priceEur + " €</dd></div>"
+                     : "<div><dt>Statut</dt><dd>Vendue</dd></div>") +
+      "</dl>" +
+      (item.priceEur ? '<p><a class="cta" href="' + mail + '">Se renseigner / réserver cette toile</a></p>' : "");
   }
-  function renderSlide() {
-    var item = state.filtered[state.slideIndex];
-    var img = $("slideshow-img");
-    if (!item) { $("slideshow-fiche").innerHTML = "<p>Aucune toile.</p>"; img.removeAttribute("src"); return; }
-    img.src = item.images["1080"]; img.alt = item.alt;
-    img.className = item.round ? "is-round" : "";
-    $("slideshow-fiche").innerHTML = ficheHTML(item);
-    $("slideshow-counter").textContent = (state.slideIndex + 1) + " / " + state.filtered.length;
+  /* ---------- Visionneuse : piste coulissante pleine page ----------
+     Trois panneaux (précédente, courante, suivante) préchargés ;
+     le swipe vaut pour toute la page, pas seulement l'image, et la
+     transition suit le doigt façon galerie photo. */
+  var viewer = $("viewer"), track = $("viewer-track");
+  var animating = false;
+  function panelHTML(item) {
+    if (!item) return '<section class="viewer-panel" aria-hidden="true"></section>';
+    return '<section class="viewer-panel">' +
+      '<div class="viewer-stage"><img class="' + (item.round ? "is-round" : "") +
+      '" src="' + esc(item.images["1080"]) + '" alt="' + esc(item.alt) +
+      '" draggable="false"></div>' +
+      '<div class="viewer-fiche">' + ficheHTML(item) + "</div></section>";
   }
-  function stepSlide(delta) {
-    var n = state.filtered.length;
-    if (!n) return;
-    state.slideIndex = Math.min(Math.max(state.slideIndex + delta, 0), n - 1);
-    renderSlide();
+  function preload(index) {
+    var item = state.filtered[index];
+    if (item) { var im = new Image(); im.src = item.images["1080"]; }
   }
-  $("slideshow-prev").addEventListener("click", function () { stepSlide(-1); });
-  $("slideshow-next").addEventListener("click", function () { stepSlide(1); });
-
-  /* ---------- Visionneuse ---------- */
-  var viewer = $("viewer");
+  function renderViewer() {
+    var i = state.viewerIndex;
+    track.style.transition = "none";
+    track.style.transform = "translateX(-100%)";
+    track.innerHTML = panelHTML(state.filtered[i - 1]) +
+      panelHTML(state.filtered[i]) + panelHTML(state.filtered[i + 1]);
+    $("viewer-counter").textContent = (i + 1) + " / " + state.filtered.length;
+    $("viewer-prev").hidden = i <= 0;
+    $("viewer-next").hidden = i >= state.filtered.length - 1;
+    preload(i - 2); preload(i + 2);
+    var item = state.filtered[i];
+    if (item) {
+      var url = new URL(location.href);
+      url.searchParams.set("oeuvre", item.slug);
+      history.replaceState(null, "", url);
+    }
+  }
   function openViewer(index) {
     state.viewerIndex = index;
     state.lastFocus = document.activeElement;
@@ -300,23 +304,20 @@
     history.replaceState(null, "", url);
     if (state.lastFocus) state.lastFocus.focus();
   }
-  function renderViewer() {
-    var item = state.filtered[state.viewerIndex];
-    if (!item) return;
-    var img = $("viewer-img");
-    img.src = item.images["1080"]; img.alt = item.alt;
-    img.className = item.round ? "is-round" : "";
-    $("viewer-fiche").innerHTML = ficheHTML(item);
-    var url = new URL(location.href);
-    url.searchParams.set("oeuvre", item.slug);
-    history.replaceState(null, "", url);
+  function canStep(step) {
+    var n = state.viewerIndex + step;
+    return n >= 0 && n < state.filtered.length;
   }
-  function stepViewer(delta) {
-    var n = state.filtered.length;
-    var next = state.viewerIndex + delta;
-    if (next < 0 || next >= n) return;
-    state.viewerIndex = next;
-    renderViewer();
+  function stepViewer(step) {
+    if (animating || !canStep(step)) return;
+    animating = true;
+    track.style.transition = "transform .32s ease";
+    track.style.transform = "translateX(" + (step > 0 ? -200 : 0) + "%)";
+    setTimeout(function () {
+      state.viewerIndex += step;
+      animating = false;
+      renderViewer();
+    }, 330);
   }
   $("viewer-close").addEventListener("click", closeViewer);
   $("viewer-prev").addEventListener("click", function () { stepViewer(-1); });
@@ -334,27 +335,24 @@
       if (event.key === "Escape") closeViewer();
       if (event.key === "ArrowLeft") stepViewer(-1);
       if (event.key === "ArrowRight") stepViewer(1);
-    } else if (state.view === "diaporama" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
-      if (event.key === "ArrowLeft") stepSlide(-1);
-      if (event.key === "ArrowRight") stepSlide(1);
     }
     if (event.key === "Escape" && !sheet.hidden) setSheet(false);
   });
 
-  /* ---------- Swipe gauche/droite (visionneuse + diaporama) ----------
-     Suivi du doigt, seuil + flick, butée sans boucle aux extrémités,
-     gestes verticaux abandonnés (touch-action: pan-y), contrôles
-     exclus, aucun clic après un swipe. */
-  function addSwipe(stage, img, onStep, canStep) {
+  /* Swipe gauche/droite sur toute la visionneuse : suivi du doigt,
+     seuil + flick, butée sans boucle, gestes verticaux abandonnés
+     (touch-action: pan-y), contrôles exclus, aucun clic post-swipe. */
+  (function addViewerSwipe() {
     var startX = 0, startY = 0, dx = 0, startT = 0, tracking = false, horizontal = false;
-    stage.addEventListener("pointerdown", function (event) {
+    viewer.addEventListener("pointerdown", function (event) {
+      if (animating) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
       if (event.target.closest("button, a, input, select")) return;
       tracking = true; horizontal = false;
       startX = event.clientX; startY = event.clientY; dx = 0;
       startT = performance.now();
     });
-    stage.addEventListener("pointermove", function (event) {
+    viewer.addEventListener("pointermove", function (event) {
       if (!tracking) return;
       dx = event.clientX - startX;
       var dy = event.clientY - startY;
@@ -363,8 +361,8 @@
         if (Math.abs(dx) > 8) horizontal = true; else return;
       }
       var resisted = canStep(dx < 0 ? 1 : -1) ? dx : dx / 3; // butée
-      img.style.transition = "none";
-      img.style.transform = "translateX(" + resisted + "px)";
+      track.style.transition = "none";
+      track.style.transform = "translateX(calc(-100% + " + resisted + "px))";
     });
     function end(event) {
       if (!tracking) return;
@@ -373,28 +371,20 @@
       var dt = Math.max(performance.now() - startT, 1);
       var flick = Math.abs(dx) / dt > 0.45 && Math.abs(dx) > 24;
       var step = dx < 0 ? 1 : -1;
-      img.style.transition = "transform .25s ease";
-      img.style.transform = "";
-      if ((Math.abs(dx) > 60 || flick) && canStep(step)) onStep(step);
+      if ((Math.abs(dx) > 60 || flick) && canStep(step)) {
+        stepViewer(step);
+      } else {
+        track.style.transition = "transform .25s ease";
+        track.style.transform = "translateX(-100%)";
+      }
       event.preventDefault();
-      // Supprime le clic fantôme post-swipe.
       var kill = function (e) { e.stopPropagation(); e.preventDefault(); };
-      stage.addEventListener("click", kill, { capture: true, once: true });
-      setTimeout(function () { stage.removeEventListener("click", kill, { capture: true }); }, 350);
+      viewer.addEventListener("click", kill, { capture: true, once: true });
+      setTimeout(function () { viewer.removeEventListener("click", kill, { capture: true }); }, 350);
     }
-    stage.addEventListener("pointerup", end);
-    stage.addEventListener("pointercancel", end);
-  }
-  addSwipe(document.querySelector(".viewer-stage"), $("viewer-img"),
-    stepViewer, function (step) {
-      var n = state.viewerIndex + step;
-      return n >= 0 && n < state.filtered.length;
-    });
-  addSwipe(document.querySelector(".slideshow-stage"), $("slideshow-img"),
-    stepSlide, function (step) {
-      var n = state.slideIndex + step;
-      return n >= 0 && n < state.filtered.length;
-    });
+    viewer.addEventListener("pointerup", end);
+    viewer.addEventListener("pointercancel", end);
+  })();
 
   /* ---------- Retour en haut ---------- */
   var backTop = $("back-top");
@@ -415,7 +405,6 @@
       buildMobileFilters(data.facets);
       buildDesktopFilters(data.facets);
       applyFilters();
-      setView(state.view);
       var slug = new URLSearchParams(location.search).get("oeuvre");
       if (slug) {
         var index = state.filtered.findIndex(function (i) { return i.slug === slug; });
@@ -427,7 +416,7 @@
     return loading;
   }
   readURL();
-  if (state.q || activeCount() || state.view === "diaporama" ||
+  if (state.q || activeCount() ||
       new URLSearchParams(location.search).get("oeuvre")) {
     ensureData();
   } else if ("requestIdleCallback" in window) {

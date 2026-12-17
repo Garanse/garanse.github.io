@@ -13,6 +13,9 @@
 <meta property="og:url" content="https://garanse.github.io/v2/">
 
 <meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Karla:wght@400;500;700&family=Libre+Baskerville:ital@0;1&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/v2/assets/css/main.css">
 <script>
 /* Direction visuelle : appliquée avant le premier rendu (pas de flash).
@@ -33,7 +36,7 @@
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header">
-  <a class="brand" href="/v2/">Garanse</a>
+  <a class="brand" href="/v2/">Garanse<small>Peinture à l'huile sur toile</small></a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
     <span aria-hidden="true">☰</span>
   </button>
@@ -61,10 +64,7 @@
     Filtres<span id="filters-count"></span>
   </button>
   <div class="filters-desktop" id="filters-desktop" aria-label="Filtres"></div>
-  <div class="view-toggle" role="group" aria-label="Mode d'affichage">
-    <button type="button" id="view-grid" aria-pressed="true">Grille</button>
-    <button type="button" id="view-slideshow" aria-pressed="false">Diaporama</button>
-  </div>
+  <p class="counter" id="counter" aria-live="polite"></p>
 </div>
 
 <div class="filters-sheet" id="filters-sheet" hidden>
@@ -81,8 +81,6 @@
     </div>
   </div>
 </div>
-
-<p class="counter" id="counter" aria-live="polite"></p>
 
 <section id="results">
   <div class="grid" id="gallery-grid">
@@ -108,7 +106,7 @@
       <span class="quote-author">— Friedrich Schiller</span>
       <span class="meta">Huile sur toile ·
         70×100 cm
-         · 1100 €
+         · <span class="price">1100 €</span>
       </span>
     </span>
   </a>
@@ -136,7 +134,7 @@
       <span class="quote-author">— Jules Verne</span>
       <span class="meta">Huile sur toile ·
         60×60 cm
-         · 650 €
+         · <span class="price">650 €</span>
       </span>
     </span>
   </a>
@@ -164,7 +162,7 @@
       <span class="quote-author">— Pablo Picasso</span>
       <span class="meta">Huile sur toile ·
         60×60 cm
-         · 650 €
+         · <span class="price">650 €</span>
       </span>
     </span>
   </a>
@@ -192,7 +190,7 @@
       <span class="quote-author">— William Blake</span>
       <span class="meta">Huile sur toile ·
         60×60 cm
-         · <span class="status-sold">Vendue</span>
+         <span class="badge sold">Vendue</span>
       </span>
     </span>
   </a>
@@ -220,7 +218,7 @@
       <span class="quote-author">— Maurice Rollinat</span>
       <span class="meta">Huile sur toile ·
         70×70 cm
-         · 750 €
+         · <span class="price">750 €</span>
       </span>
     </span>
   </a>
@@ -248,7 +246,7 @@
       <span class="quote-author">— Alphonse de Lamartine</span>
       <span class="meta">Huile sur toile ·
         20×20 cm
-         · <span class="status-sold">Vendue</span>
+         <span class="badge sold">Vendue</span>
       </span>
     </span>
   </a>
@@ -276,7 +274,7 @@
       <span class="quote-author">— Robert Delaunay</span>
       <span class="meta">Huile sur toile ·
         20×20 cm
-         · <span class="status-sold">Vendue</span>
+         <span class="badge sold">Vendue</span>
       </span>
     </span>
   </a>
@@ -304,7 +302,7 @@
       <span class="quote-author">— Alphonse de Lamartine</span>
       <span class="meta">Huile sur toile ·
         30×30 cm
-         · 300 €
+         · <span class="price">300 €</span>
       </span>
     </span>
   </a>
@@ -332,7 +330,7 @@
       <span class="quote-author">— Gérard de Nerval</span>
       <span class="meta">Huile sur toile ·
         81×100 cm
-         · 1200 €
+         · <span class="price">1200 €</span>
       </span>
     </span>
   </a>
@@ -360,7 +358,7 @@
       <span class="quote-author">— Jean Tardieu</span>
       <span class="meta">Huile sur toile ·
         70×100 cm
-         · <span class="status-sold">Vendue</span>
+         <span class="badge sold">Vendue</span>
       </span>
     </span>
   </a>
@@ -388,7 +386,7 @@
       <span class="quote-author">— Fernand Léger</span>
       <span class="meta">Huile sur toile ·
         30×30 cm
-         · 300 €
+         · <span class="price">300 €</span>
       </span>
     </span>
   </a>
@@ -416,7 +414,7 @@
       <span class="quote-author">— William Blake</span>
       <span class="meta">Huile sur toile ·
         22×27 cm
-         · 180 €
+         · <span class="price">180 €</span>
       </span>
     </span>
   </a>
@@ -444,7 +442,7 @@
       <span class="quote-author">— Christian Bobin</span>
       <span class="meta">Huile sur toile ·
         22×27 cm
-         · <span class="status-sold">Vendue</span>
+         <span class="badge sold">Vendue</span>
       </span>
     </span>
   </a>
@@ -472,7 +470,7 @@
       <span class="quote-author">— Victor Hugo</span>
       <span class="meta">Huile sur toile ·
         30×30 cm
-         · 300 €
+         · <span class="price">300 €</span>
       </span>
     </span>
   </a>
@@ -500,7 +498,7 @@
       <span class="quote-author">— Joseph Joubert</span>
       <span class="meta">Huile sur toile ·
         92×73 cm
-         · 950 €
+         · <span class="price">950 €</span>
       </span>
     </span>
   </a>
@@ -528,7 +526,7 @@
       <span class="quote-author">— Paul Klee</span>
       <span class="meta">Huile sur toile ·
         80×80 cm
-         · 900 €
+         · <span class="price">900 €</span>
       </span>
     </span>
   </a>
@@ -547,25 +545,16 @@
   </noscript>
 </section>
 
-<section id="slideshow" class="slideshow" hidden aria-label="Diaporama">
-  <div class="slideshow-stage" data-swipe>
-    <img id="slideshow-img" alt="">
-  </div>
-  <div class="slideshow-fiche" id="slideshow-fiche"></div>
-  <div class="slideshow-controls">
-    <button type="button" id="slideshow-prev" aria-label="Toile précédente">←</button>
-    <span id="slideshow-counter" aria-live="polite"></span>
-    <button type="button" id="slideshow-next" aria-label="Toile suivante">→</button>
-  </div>
-</section>
 
 <div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-label="Toile en plein écran">
-  <button type="button" id="viewer-close" class="viewer-close" aria-label="Fermer">✕</button>
-  <button type="button" id="viewer-prev" class="viewer-nav prev" aria-label="Toile précédente">←</button>
-  <div class="viewer-stage" data-swipe>
-    <img id="viewer-img" alt="">
+  <div class="viewer-top">
+    <span id="viewer-counter" aria-live="polite"></span>
+    <button type="button" id="viewer-close" aria-label="Fermer">✕ Fermer</button>
   </div>
-  <div class="viewer-fiche" id="viewer-fiche"></div>
+  <div class="viewer-viewport">
+    <div class="viewer-track" id="viewer-track"></div>
+  </div>
+  <button type="button" id="viewer-prev" class="viewer-nav prev" aria-label="Toile précédente">←</button>
   <button type="button" id="viewer-next" class="viewer-nav next" aria-label="Toile suivante">→</button>
 </div>
 
