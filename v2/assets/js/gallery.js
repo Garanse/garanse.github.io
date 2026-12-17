@@ -150,7 +150,12 @@
                      : ' <span class="badge sold">Vendue</span>');
     return '<article class="card"><a class="card-link" href="' + esc(item.url) +
       '" data-open-artwork="' + esc(item.slug) + '">' +
-      '<span class="card-frame"><img class="card-img' + (item.round ? " is-round" : "") +
+      '<span class="card-frame"><picture><source type="image/webp" srcset="' +
+      item.images["240"].replace(".jpg", ".webp") + " 240w," +
+      item.images["360"].replace(".jpg", ".webp") + " 360w," +
+      item.images["480"].replace(".jpg", ".webp") + " 480w," +
+      item.images["720"].replace(".jpg", ".webp") + ' 720w" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw">' +
+      '<img class="card-img' + (item.round ? " is-round" : "") +
       '" src="' + esc(item.images["480"]) + '"' +
       ' srcset="' + esc(item.images["240"]) + ' 240w, ' + esc(item.images["360"]) +
       ' 360w, ' + esc(item.images["480"]) + ' 480w, ' + esc(item.images["720"]) + ' 720w"' +
