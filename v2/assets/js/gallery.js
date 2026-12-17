@@ -33,7 +33,7 @@
   var state = {
     items: null, filtered: [], shown: 0, autoLots: 0,
     filters: { dispo: [], couleur: [], format: [], prix: [] },
-    q: "", viewerIndex: -1,
+    q: "", sort: "recent", viewerIndex: -1,
     lastFocus: null
   };
 
@@ -51,6 +51,9 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  function fmtPrice(n) {
+    return n == null ? "" : n.toLocaleString("fr-FR") + " €";
+  }
   function label(group, value) {
     if (LABELS[group] && LABELS[group][value]) return LABELS[group][value];
     return value.charAt(0).toUpperCase() + value.slice(1).replace(/-/g, " ");
@@ -64,6 +67,7 @@
       state.filters[g[0]] = v ? v.split(",").filter(Boolean) : [];
     });
     state.q = p.get("q") || "";
+    state.sort = p.get("tri") || "recent";
     if (searchInput) searchInput.value = state.q;
   }
   function syncURL() {
@@ -73,6 +77,8 @@
       else url.searchParams.delete(g[0]);
     });
     if (state.q) url.searchParams.set("q", state.q); else url.searchParams.delete("q");
+    if (state.sort !== "recent") url.searchParams.set("tri", state.sort);
+    else url.searchParams.delete("tri");
     url.searchParams.delete("vue");
     history.replaceState(null, "", url);
   }
@@ -97,6 +103,11 @@
   function applyFilters() {
     if (!state.items) return;
     state.filtered = state.items.filter(matches);
+    if (state.sort === "ancien") state.filtered.reverse();
+    if (state.sort === "prix-asc") state.filtered.sort(function (a, b) {
+      return (a.priceEur || Infinity) - (b.priceEur || Infinity); });
+    if (state.sort === "prix-desc") state.filtered.sort(function (a, b) {
+      return (b.priceEur || -1) - (a.priceEur || -1); });
     state.shown = 0; state.autoLots = 0;
     grid.innerHTML = "";
     renderMore();
@@ -105,7 +116,9 @@
   function updateCounter() {
     var n = state.filtered.length;
     counter.textContent = n === 0 ? "Aucune toile"
-      : n + (n > 1 ? " toiles" : " toile");
+      : (state.shown < n ? state.shown + " / " + n + " toiles"
+                         : n + (n > 1 ? " toiles" : " toile"));
+    renderPills();
     emptyState.hidden = n !== 0;
     var apply = $("filters-apply");
     if (apply) apply.textContent = "Voir les " + n + (n > 1 ? " toiles" : " toile");
@@ -118,10 +131,57 @@
     $("filters-count").textContent = n ? " (" + n + ")" : "";
   }
 
+
+  function renderPills() {
+    var host = $("active-pills");
+    if (!host) return;
+    var pills = [];
+    GROUPS.forEach(function (g) {
+      state.filters[g[0]].forEach(function (v) {
+        pills.push({ group: g[0], value: v, text: label(g[0], v) });
+      });
+    });
+    if (state.q) pills.push({ group: "q", value: state.q, text: "« " + state.q + " »" });
+    host.hidden = pills.length === 0;
+    host.innerHTML = pills.map(function (pill) {
+      return '<button type="button" class="active-pill" data-pill-group="' + pill.group +
+        '" data-pill-value="' + esc(pill.value) + '">' + esc(pill.text) +
+        ' <span aria-hidden="true">✕</span></button>';
+    }).join("");
+    var reset = $("filters-reset-desktop");
+    if (reset) reset.hidden = pills.length === 0;
+    var dispo = $("dispo-toggle");
+    if (dispo) dispo.setAttribute("aria-pressed",
+      state.filters.dispo.includes("disponible") ? "true" : "false");
+  }
+  $("active-pills").addEventListener("click", function (event) {
+    var pill = event.target.closest("[data-pill-group]");
+    if (!pill) return;
+    if (pill.dataset.pillGroup === "q") {
+      state.q = ""; if (searchInput) searchInput.value = "";
+    } else {
+      var list = state.filters[pill.dataset.pillGroup];
+      var i = list.indexOf(pill.dataset.pillValue);
+      if (i >= 0) list.splice(i, 1);
+    }
+    refreshChips(); applyFilters();
+  });
+  $("dispo-toggle").addEventListener("click", function () {
+    ensureData();
+    var list = state.filters.dispo, i = list.indexOf("disponible");
+    if (i >= 0) list.splice(i, 1); else list.push("disponible");
+    refreshChips(); applyFilters();
+  });
+  $("sort-select").addEventListener("change", function (event) {
+    ensureData();
+    state.sort = event.target.value;
+    applyFilters();
+  });
+
   /* ---------- Rendu grille (lots plafonnés) ---------- */
   function cardHTML(item) {
     var meta = esc(item.medium) + " · " + esc(item.dimensionsLabel) +
-      (item.priceEur ? ' · <span class="price">' + item.priceEur + " €</span>"
+      (item.priceEur ? ' · <span class="price">' + fmtPrice(item.priceEur) + "</span>"
                      : ' <span class="badge sold">Vendue</span>');
     return '<article class="card"><a class="card-link" href="' + esc(item.url) +
       '" data-open-artwork="' + esc(item.slug) + '">' +
@@ -141,6 +201,7 @@
     state.shown += next.length;
     var remaining = state.filtered.length - state.shown;
     moreBtn.hidden = remaining <= 0;
+    updateCounter();
     if (remaining > 0) moreBtn.textContent = "Voir plus d'œuvres (" + remaining + " restantes)";
   }
   if ("IntersectionObserver" in window) {
@@ -253,10 +314,25 @@
         '"></span>' + esc(c) + "</button>";
     }).join("") + "</div>";
   }
+
+  function autresToiles(item) {
+    if (!state.items) return "";
+    var rel = state.items.filter(function (o) {
+      return o.slug !== item.slug && o.colors.some(function (c) {
+        return item.colors.includes(c); });
+    }).slice(0, 6);
+    if (!rel.length) return "";
+    return '<div class="autres"><h3>Autres toiles</h3><div class="autres-grid">' +
+      rel.map(function (o) {
+        return '<button type="button" class="autre" data-goto-slug="' + esc(o.slug) +
+          '" aria-label="' + esc(o.quote) + '"><img src="' + esc(o.images["240"]) +
+          '" alt="" loading="lazy"></button>';
+      }).join("") + "</div></div>";
+  }
   function ficheHTML(item) {
     var mail = "mailto:" + EMAIL +
       "?subject=" + encodeURIComponent("Renseignement — " + item.quote +
-        " (" + item.dimensionsLabel + (item.priceEur ? ", " + item.priceEur + " €" : "") + ")") +
+        " (" + item.dimensionsLabel + (item.priceEur ? ", " + fmtPrice(item.priceEur) : "") + ")") +
       "&body=" + encodeURIComponent("Bonjour,\n\nJe me renseigne sur cette toile :\n" +
         location.origin + item.url + "\n");
     return '<blockquote class="quote">« ' + esc(item.quote) + " »</blockquote>" +
@@ -264,11 +340,12 @@
       '<dl class="fiche-rows">' +
       "<div><dt>Technique</dt><dd>" + esc(item.medium) + "</dd></div>" +
       "<div><dt>Dimensions</dt><dd>" + esc(item.dimensionsLabel) + "</dd></div>" +
-      (item.priceEur ? "<div><dt>Prix</dt><dd>" + item.priceEur + " €</dd></div>" : "") +
+      (item.priceEur ? "<div><dt>Prix</dt><dd>" + fmtPrice(item.priceEur) + "</dd></div>" : "") +
       "<div><dt>Statut</dt><dd>" + (item.priceEur ? "Disponible" : "Vendue") + "</dd></div>" +
       (item.date ? "<div><dt>Date</dt><dd>" + esc(formatDate(item.date)) + "</dd></div>" : "") +
       "</dl>" + colorChips(item) +
-      (item.priceEur ? '<p><a class="cta" href="' + mail + '">Se renseigner / réserver cette toile</a></p>' : "");
+      (item.priceEur ? '<p><a class="cta" href="' + mail + '">Se renseigner / réserver cette toile</a></p>' : "") +
+      autresToiles(item);
   }
   /* ---------- Visionneuse : piste coulissante pleine page ----------
      Trois panneaux (précédente, courante, suivante) préchargés ;
@@ -276,6 +353,7 @@
      transition suit le doigt façon galerie photo. */
   var viewer = $("viewer"), track = $("viewer-track");
   var animating = false;
+  var zoom = { scale: 1, x: 0, y: 0 };
   function panelHTML(item) {
     if (!item) return '<section class="viewer-panel" aria-hidden="true"></section>';
     return '<section class="viewer-panel">' +
@@ -288,7 +366,17 @@
     var item = state.filtered[index];
     if (item) { var im = new Image(); im.src = item.images["1080"]; }
   }
+  function currentImg() {
+    var panels = track.querySelectorAll(".viewer-panel");
+    return panels[1] ? panels[1].querySelector("img") : null;
+  }
+  function applyZoom() {
+    var img = currentImg();
+    if (img) img.style.transform = "translate(" + zoom.x + "px," + zoom.y +
+      "px) scale(" + zoom.scale + ")";
+  }
   function renderViewer() {
+    zoom = { scale: 1, x: 0, y: 0 };
     var i = state.viewerIndex;
     track.style.transition = "none";
     track.style.transform = "translateX(-100%)";
@@ -313,6 +401,13 @@
     history.pushState({ viewer: index }, "", state.filtered[index].url);
     renderViewer();
     $("viewer-close").focus();
+    try {
+      if (!localStorage.getItem("garanse-swipe-hint")) {
+        $("viewer-hint").hidden = false;
+        localStorage.setItem("garanse-swipe-hint", "1");
+        setTimeout(function () { $("viewer-hint").hidden = true; }, 3500);
+      }
+    } catch (e) {}
   }
   function closeViewer(fromPop) {
     viewer.hidden = true;
@@ -341,7 +436,31 @@
     }, 330);
   }
   $("viewer-close").addEventListener("click", closeViewer);
+  $("viewer-share").addEventListener("click", function () {
+    var item = state.filtered[state.viewerIndex];
+    if (!item) return;
+    var data = { title: "Garanse — " + item.quote, url: location.origin + item.url };
+    if (navigator.share) { navigator.share(data).catch(function () {}); }
+    else if (navigator.clipboard) {
+      navigator.clipboard.writeText(data.url);
+      $("viewer-share").textContent = "Lien copié";
+      setTimeout(function () { $("viewer-share").textContent = "Partager"; }, 2000);
+    }
+  });
   viewer.addEventListener("click", function (event) {
+    var autre = event.target.closest("[data-goto-slug]");
+    if (autre) {
+      var idx = state.filtered.findIndex(function (i) {
+        return i.slug === autre.dataset.gotoSlug; });
+      if (idx < 0) { // hors filtre courant : repartir du catalogue complet
+        state.filters = { dispo: [], couleur: [], format: [], prix: [] };
+        state.q = ""; refreshChips(); applyFilters();
+        idx = state.filtered.findIndex(function (i) {
+          return i.slug === autre.dataset.gotoSlug; });
+      }
+      if (idx >= 0) { state.viewerIndex = idx; renderViewer(); }
+      return;
+    }
     var chip = event.target.closest("[data-color-filter]");
     if (!chip) return;
     state.filters.couleur = [chip.dataset.colorFilter];
@@ -371,16 +490,47 @@
      (touch-action: pan-y), contrôles exclus, aucun clic post-swipe. */
   (function addViewerSwipe() {
     var startX = 0, startY = 0, dx = 0, startT = 0, tracking = false, horizontal = false;
+    var pointers = {}, pinchDist = 0, pinchScale = 1, lastTap = 0, panStart = null;
     viewer.addEventListener("pointerdown", function (event) {
+      pointers[event.pointerId] = { x: event.clientX, y: event.clientY };
+      var ids = Object.keys(pointers);
+      if (ids.length === 2) { // pinch
+        tracking = false;
+        var a = pointers[ids[0]], b = pointers[ids[1]];
+        pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
+        pinchScale = zoom.scale;
+        return;
+      }
       if (animating) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
       if (event.target.closest("button, a, input, select")) return;
       tracking = true; horizontal = false;
+      if (zoom.scale > 1) {
+        panStart = { x: event.clientX, y: event.clientY, zx: zoom.x, zy: zoom.y };
+      }
       try { viewer.setPointerCapture(event.pointerId); } catch (e) {}
       startX = event.clientX; startY = event.clientY; dx = 0;
       startT = performance.now();
     });
     viewer.addEventListener("pointermove", function (event) {
+      if (pointers[event.pointerId]) {
+        pointers[event.pointerId] = { x: event.clientX, y: event.clientY };
+      }
+      var ids = Object.keys(pointers);
+      if (ids.length === 2 && pinchDist) {
+        var a = pointers[ids[0]], b = pointers[ids[1]];
+        var dist = Math.hypot(a.x - b.x, a.y - b.y);
+        zoom.scale = Math.min(4, Math.max(1, pinchScale * dist / pinchDist));
+        if (zoom.scale === 1) { zoom.x = 0; zoom.y = 0; }
+        applyZoom();
+        return;
+      }
+      if (zoom.scale > 1 && panStart) {
+        zoom.x = panStart.zx + event.clientX - panStart.x;
+        zoom.y = panStart.zy + event.clientY - panStart.y;
+        applyZoom();
+        return;
+      }
       if (!tracking) return;
       dx = event.clientX - startX;
       var dy = event.clientY - startY;
@@ -393,6 +543,23 @@
       track.style.transform = "translateX(calc(-100% + " + resisted + "px))";
     });
     function end(event) {
+      delete pointers[event.pointerId];
+      if (Object.keys(pointers).length < 2) pinchDist = 0;
+      panStart = null;
+      // double-tap sur l'image : zoom x2 / retour
+      if (event.target.closest(".viewer-stage") && !horizontal &&
+          Math.abs(dx) < 10) {
+        var now = performance.now();
+        if (now - lastTap < 320) {
+          zoom = zoom.scale > 1 ? { scale: 1, x: 0, y: 0 }
+                                : { scale: 2, x: 0, y: 0 };
+          var img = currentImg();
+          if (img) img.style.transition = "transform .25s ease";
+          applyZoom();
+          setTimeout(function () { if (img) img.style.transition = ""; }, 260);
+          lastTap = 0;
+        } else lastTap = now;
+      }
       if (!tracking) return;
       tracking = false;
       if (!horizontal) return;
@@ -444,6 +611,7 @@
     return loading;
   }
   readURL();
+  $("sort-select").value = state.sort;
   if (state.q || activeCount() ||
       new URLSearchParams(location.search).get("oeuvre")) {
     ensureData();

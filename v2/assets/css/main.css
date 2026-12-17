@@ -392,3 +392,27 @@ html[data-direction="12"] .page h1 { letter-spacing: .26em; }
 .expo-year li p { margin: .2rem 0; font-size: 1rem; }
 .all-works { list-style: none; padding: 0; }
 .all-works li { padding: .5rem 0; border-bottom: 1px solid var(--border); line-height: 1.55; }
+
+/* Audit 17/12 : toolbar sticky, pills, tri, hint, autres toiles */
+.toolbar { position: sticky; top: 56px; z-index: 35; background: var(--bg); }
+@media (min-width: 768px) { .toolbar { top: 64px; } }
+.sort-label { display: flex; gap: .4rem; align-items: center; color: var(--ink-muted); font-size: .9rem; }
+.sort-label select { min-height: 44px; font: inherit; padding: .4rem .6rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); }
+#dispo-toggle[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.active-pills { display: flex; flex-wrap: wrap; gap: .5rem; padding: .6rem 0 0; }
+.active-pills[hidden] { display: none; }
+.active-pill { min-height: 44px; padding: .3rem .8rem; border: 1px solid var(--ink); border-radius: 999px; background: var(--chip); }
+.card-img { width: 100%; object-fit: cover; }
+.viewer-hint { text-align: center; color: var(--ink-muted); margin: 0; padding: .4rem; font-size: .9rem; }
+.viewer-hint[hidden] { display: none; }
+.viewer-top-actions { display: flex; gap: .25rem; }
+.autres { display: none; margin-top: 1.6rem; }
+@media (min-width: 900px) { .autres { display: block; } }
+.autres h3 { font-size: .82rem; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); }
+.autres-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.autre { padding: 0; }
+.autre img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.yearnav { position: sticky; top: 64px; z-index: 30; background: var(--bg); padding: .5rem 0; }
+.expo-past summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-family: var(--display); font-size: 1.4rem; padding: .5rem 0; }
+.hero-img { width: 100%; max-height: 52dvh; object-fit: cover; margin: 0 0 1.4rem; }
+.atelier-cta .cta { display: flex; justify-content: center; min-height: 52px; align-items: center; border-radius: var(--radius); font-weight: 600; }

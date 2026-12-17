@@ -15,7 +15,25 @@
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Karla:wght@400;500;700&family=Libre+Baskerville:ital@0;1&family=Marcellus&display=swap" rel="stylesheet">
+<script>
+/* Polices de la seule direction active (pas les 6 familles). */
+(function () {
+  var fonts = {
+    "9": "Archivo:wght@400;500;700&family=Libre+Baskerville:ital@0;1",
+    "11": "IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600",
+    "12": "Karla:wght@400;500;700&family=Libre+Baskerville:ital@0;1&family=Marcellus",
+    "14": "Karla:wght@400;500;700"
+  };
+  var d = new URLSearchParams(location.search).get("direction");
+  if (!fonts[d]) { try { d = localStorage.getItem("garanse-direction"); } catch (e) {} }
+  if (fonts[d]) {
+    var l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=" + fonts[d] + "&display=swap";
+    document.head.appendChild(l);
+  }
+})();
+</script>
 <link rel="stylesheet" href="/v2/assets/css/main.css">
 <script>
 /* Direction visuelle : appliquée avant le premier rendu (pas de flash).
@@ -63,7 +81,7 @@
   </div>
   <div class="contact-card">
     <h3>Email</h3>
-    <p><a class="biglink" href="mailto:annegaranse@gmail.com">annegaranse@gmail.com</a></p>
+    <p><a class="biglink" href="mailto:annegaranse@gmail.com?subject=Renseignement%20—%20Garanse">annegaranse@gmail.com</a></p>
   </div>
   <div class="contact-card">
     <h3>Téléphone</h3>

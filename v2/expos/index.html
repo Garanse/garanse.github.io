@@ -15,7 +15,25 @@
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Karla:wght@400;500;700&family=Libre+Baskerville:ital@0;1&family=Marcellus&display=swap" rel="stylesheet">
+<script>
+/* Polices de la seule direction active (pas les 6 familles). */
+(function () {
+  var fonts = {
+    "9": "Archivo:wght@400;500;700&family=Libre+Baskerville:ital@0;1",
+    "11": "IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600",
+    "12": "Karla:wght@400;500;700&family=Libre+Baskerville:ital@0;1&family=Marcellus",
+    "14": "Karla:wght@400;500;700"
+  };
+  var d = new URLSearchParams(location.search).get("direction");
+  if (!fonts[d]) { try { d = localStorage.getItem("garanse-direction"); } catch (e) {} }
+  if (fonts[d]) {
+    var l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=" + fonts[d] + "&display=swap";
+    document.head.appendChild(l);
+  }
+})();
+</script>
 <link rel="stylesheet" href="/v2/assets/css/main.css">
 <script>
 /* Direction visuelle : appliquée avant le premier rendu (pas de flash).
@@ -337,6 +355,7 @@
 
 </section>
 
+<details class="expo-past"><summary>Expositions 2023</summary>
 <section class="expo-year" id="2023">
 <h1 id="planning-des-expos-2023">Planning des expos 2023</h1>
 
@@ -401,7 +420,9 @@
 
 
 </section>
+</details>
 
+<details class="expo-past"><summary>Expositions 2022</summary>
 <section class="expo-year" id="2022">
 <h1 id="planning-des-expos-2022">Planning des expos 2022</h1>
 
@@ -478,6 +499,7 @@
 
 
 </section>
+</details>
 
 <h2 id="2020">2020</h2>
 

@@ -15,7 +15,25 @@
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Karla:wght@400;500;700&family=Libre+Baskerville:ital@0;1&family=Marcellus&display=swap" rel="stylesheet">
+<script>
+/* Polices de la seule direction active (pas les 6 familles). */
+(function () {
+  var fonts = {
+    "9": "Archivo:wght@400;500;700&family=Libre+Baskerville:ital@0;1",
+    "11": "IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600",
+    "12": "Karla:wght@400;500;700&family=Libre+Baskerville:ital@0;1&family=Marcellus",
+    "14": "Karla:wght@400;500;700"
+  };
+  var d = new URLSearchParams(location.search).get("direction");
+  if (!fonts[d]) { try { d = localStorage.getItem("garanse-direction"); } catch (e) {} }
+  if (fonts[d]) {
+    var l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=" + fonts[d] + "&display=swap";
+    document.head.appendChild(l);
+  }
+})();
+</script>
 <link rel="stylesheet" href="/v2/assets/css/main.css">
 <script>
 /* Direction visuelle : appliquée avant le premier rendu (pas de flash).
@@ -58,12 +76,21 @@
 <div class="toolbar" id="toolbar">
   <label class="search">
     <span class="visually-hidden">Rechercher une toile, une citation, un auteur</span>
-    <input type="search" id="search-input" placeholder="Rechercher…" autocomplete="off">
+    <input type="search" id="search-input" placeholder="Citation, auteur, couleur…" autocomplete="off">
   </label>
   <button type="button" id="filters-open" class="toolbar-btn" aria-expanded="false" aria-controls="filters-panel">
     Filtres<span id="filters-count"></span>
   </button>
   <div class="filters-desktop" id="filters-desktop" aria-label="Filtres"></div>
+  <button type="button" id="dispo-toggle" class="toolbar-btn" aria-pressed="false">Disponibles uniquement</button>
+  <label class="sort-label">Trier
+    <select id="sort-select">
+      <option value="recent">Plus récentes</option>
+      <option value="ancien">Plus anciennes</option>
+      <option value="prix-asc">Prix croissant</option>
+      <option value="prix-desc">Prix décroissant</option>
+    </select>
+  </label>
   <p class="counter" id="counter" aria-live="polite"></p>
 </div>
 
@@ -81,6 +108,8 @@
     </div>
   </div>
 </div>
+
+<div class="active-pills" id="active-pills" hidden></div>
 
 <section id="results">
   <div class="grid" id="gallery-grid">
@@ -549,8 +578,12 @@
 <div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-label="Toile en plein écran">
   <div class="viewer-top">
     <span id="viewer-counter" aria-live="polite"></span>
-    <button type="button" id="viewer-close" aria-label="Fermer">✕ Fermer</button>
+    <span class="viewer-top-actions">
+      <button type="button" id="viewer-share">Partager</button>
+      <button type="button" id="viewer-close" aria-label="Fermer">✕ Fermer</button>
+    </span>
   </div>
+  <p class="viewer-hint" id="viewer-hint" hidden>← Glissez pour changer de toile →</p>
   <div class="viewer-viewport">
     <div class="viewer-track" id="viewer-track"></div>
   </div>

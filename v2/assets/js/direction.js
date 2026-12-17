@@ -8,6 +8,10 @@
   var list = document.getElementById("direction-list");
   var current = document.querySelector(".direction-current");
   if (!toggle || !list) return;
+  // Visible seulement en relecture (?direction=N) : propre pour les visiteurs.
+  if (!new URLSearchParams(location.search).has("direction")) {
+    document.querySelector(".direction-selector").hidden = true;
+  }
 
   function reflect() {
     var d = document.documentElement.dataset.direction;
