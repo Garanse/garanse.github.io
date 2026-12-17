@@ -237,6 +237,22 @@
   });
 
   /* ---------- Fiche visionneuse ---------- */
+  var COLOR_DOTS = { bleu: "#2f5d8a", violet: "#7d4fa3", jaune: "#d9a441",
+    orange: "#d97b36", vert: "#4d7c4d", rouge: "#b03a2e", rose: "#d48aa6",
+    marron: "#7a4a2b", gris: "#8a8a8a", blanc: "#f2f2f2", noir: "#222222" };
+  function formatDate(iso) {
+    var d = new Date(iso + "T12:00:00");
+    return isNaN(d) ? iso : d.toLocaleDateString("fr-FR",
+      { day: "numeric", month: "short", year: "numeric" });
+  }
+  function colorChips(item) {
+    if (!item.colors || !item.colors.length) return "";
+    return '<div class="colorchips">' + item.colors.map(function (c) {
+      return '<button type="button" class="colorchip" data-color-filter="' + esc(c) +
+        '"><span class="dot" style="background:' + (COLOR_DOTS[c] || "#ccc") +
+        '"></span>' + esc(c) + "</button>";
+    }).join("") + "</div>";
+  }
   function ficheHTML(item) {
     var mail = "mailto:" + EMAIL +
       "?subject=" + encodeURIComponent("Renseignement — " + item.quote +
@@ -248,9 +264,10 @@
       '<dl class="fiche-rows">' +
       "<div><dt>Technique</dt><dd>" + esc(item.medium) + "</dd></div>" +
       "<div><dt>Dimensions</dt><dd>" + esc(item.dimensionsLabel) + "</dd></div>" +
-      (item.priceEur ? "<div><dt>Prix</dt><dd>" + item.priceEur + " €</dd></div>"
-                     : "<div><dt>Statut</dt><dd>Vendue</dd></div>") +
-      "</dl>" +
+      (item.priceEur ? "<div><dt>Prix</dt><dd>" + item.priceEur + " €</dd></div>" : "") +
+      "<div><dt>Statut</dt><dd>" + (item.priceEur ? "Disponible" : "Vendue") + "</dd></div>" +
+      (item.date ? "<div><dt>Date</dt><dd>" + esc(formatDate(item.date)) + "</dd></div>" : "") +
+      "</dl>" + colorChips(item) +
       (item.priceEur ? '<p><a class="cta" href="' + mail + '">Se renseigner / réserver cette toile</a></p>' : "");
   }
   /* ---------- Visionneuse : piste coulissante pleine page ----------
@@ -320,6 +337,12 @@
     }, 330);
   }
   $("viewer-close").addEventListener("click", closeViewer);
+  viewer.addEventListener("click", function (event) {
+    var chip = event.target.closest("[data-color-filter]");
+    if (!chip) return;
+    state.filters.couleur = [chip.dataset.colorFilter];
+    refreshChips(); applyFilters(); closeViewer();
+  });
   $("viewer-prev").addEventListener("click", function () { stepViewer(-1); });
   $("viewer-next").addEventListener("click", function () { stepViewer(1); });
   grid.addEventListener("click", function (event) {

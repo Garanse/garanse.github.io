@@ -362,3 +362,6 @@ html[data-direction="12"] .page h1 { letter-spacing: .26em; }
   .viewer-stage img { max-height: 88dvh; }
   .viewer-fiche { flex: 1; border-top: 0; border-left: 1px solid var(--border); overflow-y: auto; padding: 2rem 1.6rem; align-self: stretch; }
 }
+.colorchips { display: flex; flex-wrap: wrap; gap: .45rem; margin: .8rem 0; }
+.colorchip { min-height: 44px; padding: .3rem .8rem; border: 1px solid var(--border); border-radius: 999px; background: transparent; display: inline-flex; align-items: center; gap: .45rem; }
+.colorchip .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--border); display: inline-block; }
