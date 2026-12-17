@@ -460,8 +460,8 @@
     if (navigator.share) { navigator.share(data).catch(function () {}); }
     else if (navigator.clipboard) {
       navigator.clipboard.writeText(data.url);
-      $("viewer-share").textContent = "✓";
-      setTimeout(function () { $("viewer-share").textContent = "⤴"; }, 2000);
+      $("viewer-share").textContent = "✓ Lien copié";
+      setTimeout(function () { $("viewer-share").textContent = "⤴ Partager"; }, 2000);
     }
   });
   viewer.addEventListener("click", function (event) {

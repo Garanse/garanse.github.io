@@ -75,7 +75,7 @@
 <div class="toolbar" id="toolbar">
   <label class="search">
     <span class="visually-hidden">Rechercher une toile, une citation, un auteur</span>
-    <input type="search" id="search-input" placeholder="Citation, auteur, couleur…" autocomplete="off">
+    <span class="search-icon" aria-hidden="true">⌕</span><input type="search" id="search-input" placeholder="Citation, auteur, couleur…" autocomplete="off">
   </label>
   <button type="button" id="filters-open" class="toolbar-btn" aria-expanded="false" aria-controls="filters-panel">
     Filtres<span id="filters-count"></span>
@@ -577,7 +577,7 @@
   <div class="viewer-top">
     <span id="viewer-counter" aria-live="polite"></span>
     <span class="viewer-top-actions">
-      <button type="button" id="viewer-share" aria-label="Partager cette toile" title="Partager">⤴</button>
+      <button type="button" id="viewer-share" class="viewer-share" aria-label="Partager cette toile">⤴ Partager</button>
       <button type="button" id="viewer-close" aria-label="Fermer">✕</button>
     </span>
   </div>

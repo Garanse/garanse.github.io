@@ -428,3 +428,7 @@ a.colorchip { text-decoration: none; color: inherit; }
 .gallery-head { padding-top: .8rem; }
 .gallery-head h1 { margin-bottom: .2rem; }
 .viewer-top-actions button { font-size: 1.3rem; min-width: 48px; }
+.viewer-share { border: 1px solid var(--ink); border-radius: 999px; padding: .4rem 1rem; font-size: 1rem; font-weight: 600; min-height: 44px; }
+.search { position: relative; }
+.search-icon { position: absolute; left: .8rem; top: 50%; transform: translateY(-50%); font-size: 1.3rem; color: var(--ink-muted); pointer-events: none; }
+.search input { padding-left: 2.4rem; }
