@@ -569,3 +569,8 @@ html { scrollbar-gutter: stable; }
   .toolbar { top: 132px; transition: top .35s ease; }
   body.scrolled .toolbar { top: 76px; }
 }
+@media (max-width: 899px) {
+  .site-header { background: var(--bg); opacity: 1; visibility: visible; }
+  body.scrolled .brand small { opacity: 1; }
+  .brand, .nav-toggle { opacity: 1; visibility: visible; }
+}
