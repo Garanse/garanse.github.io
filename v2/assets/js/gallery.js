@@ -446,6 +446,12 @@
     $("viewer-counter").textContent = (i + 1) + " / " + state.filtered.length;
     $("viewer-prev").hidden = i <= 0;
     $("viewer-next").hidden = i >= state.filtered.length - 1;
+    track.querySelectorAll("img[data-full]").forEach(function (img) {
+      var full = new Image();
+      full.onload = function () { if (img.isConnected) img.src = full.src; };
+      full.src = img.dataset.full;
+      if (full.complete && full.naturalWidth) img.src = full.src;
+    });
     preload(i - 2); preload(i + 2);
     var item = state.filtered[i];
     if (item && !viewer.hidden) {
