@@ -479,6 +479,19 @@
     viewer.hidden = true;
     document.body.style.overflow = "";
     if (!fromPop) history.back();
+    // Revenir dans la galerie à l'emplacement de la toile fermée.
+    var item = state.filtered[state.viewerIndex];
+    if (item) {
+      while (state.shown <= state.viewerIndex && state.shown < state.filtered.length) {
+        renderMore();
+      }
+      var card = grid.querySelector('[data-open-artwork="' + item.slug + '"]');
+      if (card) {
+        card.scrollIntoView({ block: "center" });
+        card.focus({ preventScroll: true });
+        return;
+      }
+    }
     if (state.lastFocus) state.lastFocus.focus();
   }
   var activePswp = null;
