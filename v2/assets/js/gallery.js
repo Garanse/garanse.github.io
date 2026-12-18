@@ -487,8 +487,9 @@
       }
       var card = grid.querySelector('[data-open-artwork="' + item.slug + '"]');
       if (card) {
-        card.scrollIntoView({ block: "center" });
-        card.focus({ preventScroll: true });
+        requestAnimationFrame(function () {
+          card.scrollIntoView({ block: "center" });
+        });
         return;
       }
     }
@@ -497,8 +498,6 @@
   var activePswp = null;
   addEventListener("popstate", function (event) {
     if (activePswp) {
-      // Geste retour navigateur dans PhotoSwipe : fermer le zoom et
-      // rester sur la toile, comme le bouton Fermer.
       var item = state.filtered[state.viewerIndex];
       if (item) history.pushState({ viewer: state.viewerIndex }, "",
                                   item.url + location.search);
@@ -507,22 +506,14 @@
     }
     if (!viewer.hidden && !(event.state && "viewer" in event.state)) {
       closeViewer(true);
-    } else if (viewer.hidden && event.state && "viewer" in event.state) {
-      var toolbar = $("toolbar");
-  window.addEventListener("scroll", function () {
-    toolbar.classList.toggle("compact", window.scrollY > 160);
-    if (window.scrollY <= 160) toolbar.classList.remove("search-open");
-  }, { passive: true });
-  searchInput.addEventListener("focus", function () {
-    toolbar.classList.add("search-open");
-  });
-  searchInput.addEventListener("blur", function () {
-    if (!searchInput.value) toolbar.classList.remove("search-open");
-  });
-  readURL(); refreshChips(); applyFilters();
+    } else if (event.state && "viewer" in event.state) {
+      readURL(); refreshChips(); applyFilters();
       var idx = state.filtered.findIndex(function (i) {
         return i.url === location.pathname; });
-      if (idx >= 0) openViewer(idx, true);
+      if (idx >= 0) {
+        if (viewer.hidden) openViewer(idx, true);
+        else { state.viewerIndex = idx; renderViewer(); }
+      }
     }
   });
   function canStep(step) {
@@ -742,6 +733,17 @@
     });
     return loading;
   }
+  var toolbar = $("toolbar");
+  window.addEventListener("scroll", function () {
+    toolbar.classList.toggle("compact", window.scrollY > 160);
+    if (window.scrollY <= 160) toolbar.classList.remove("search-open");
+  }, { passive: true });
+  searchInput.addEventListener("focus", function () {
+    toolbar.classList.add("search-open");
+  });
+  searchInput.addEventListener("blur", function () {
+    if (!searchInput.value) toolbar.classList.remove("search-open");
+  });
   readURL();
   $("sort-select").value = state.sort;
   if (state.q || activeCount() ||

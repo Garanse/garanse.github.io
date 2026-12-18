@@ -506,3 +506,10 @@ html { scrollbar-gutter: stable; }
 .pswp__button--prev-painting, .pswp__button--next-painting { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; font-size: 1.3rem; color: #1a1a1a; }
 .pswp__button--prev-painting { left: .5rem; }
 .pswp__button--next-painting { right: .5rem; }
+.autres { display: block; }
+@media (max-width: 899px) {
+  .autres-grid { display: flex; overflow-x: auto; gap: .5rem; padding-bottom: .4rem; }
+  .autres-grid .autre { flex: 0 0 30%; }
+}
+.autre img { aspect-ratio: auto; height: auto; object-fit: contain; display: block; }
+.autres-grid { align-items: start; }
