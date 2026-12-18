@@ -513,3 +513,5 @@ html { scrollbar-gutter: stable; }
 }
 .autre img { aspect-ratio: auto; height: auto; object-fit: contain; display: block; }
 .autres-grid { align-items: start; }
+.viewer-stage img { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 899px) { .viewer-stage img { height: auto; max-height: 52dvh; } }
