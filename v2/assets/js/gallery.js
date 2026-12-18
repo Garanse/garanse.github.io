@@ -579,7 +579,7 @@
       state.viewerIndex += step;
       animating = false;
       renderViewer();
-    }, 270);
+    }, 190);
   }
   $("viewer-close").addEventListener("click", function () { closeViewer(); });
   viewer.addEventListener("click", function (event) {
@@ -715,7 +715,6 @@
   (function addViewerSwipe() {
     var startX = 0, startY = 0, dx = 0, startT = 0, tracking = false, horizontal = false;
     viewer.addEventListener("pointerdown", function (event) {
-      if (animating) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
       if (event.target.closest("input, select")) return;
       tracking = true; horizontal = false;
@@ -752,7 +751,7 @@
         event.preventDefault();
         var kill = function (e) { e.stopPropagation(); e.preventDefault(); };
         viewer.addEventListener("click", kill, { capture: true, once: true });
-        setTimeout(function () { viewer.removeEventListener("click", kill, { capture: true }); }, 80);
+        setTimeout(function () { viewer.removeEventListener("click", kill, { capture: true }); }, 30);
       }
     }
     viewer.addEventListener("pointerup", end);
