@@ -677,7 +677,7 @@
       var dy = event.clientY - startY;
       if (!horizontal) {
         if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) { tracking = false; return; }
-        if (Math.abs(dx) > 8) horizontal = true; else return;
+        if (Math.abs(dx) > 14) horizontal = true; else return;
       }
       var resisted = canStep(dx < 0 ? 1 : -1) ? dx : dx / 3; // butée
       track.style.transition = "none";
@@ -696,10 +696,12 @@
         track.style.transition = "transform .25s ease";
         track.style.transform = "translateX(-100%)";
       }
-      event.preventDefault();
-      var kill = function (e) { e.stopPropagation(); e.preventDefault(); };
-      viewer.addEventListener("click", kill, { capture: true, once: true });
-      setTimeout(function () { viewer.removeEventListener("click", kill, { capture: true }); }, 350);
+      if (Math.abs(dx) > 20) {
+        event.preventDefault();
+        var kill = function (e) { e.stopPropagation(); e.preventDefault(); };
+        viewer.addEventListener("click", kill, { capture: true, once: true });
+        setTimeout(function () { viewer.removeEventListener("click", kill, { capture: true }); }, 350);
+      }
     }
     viewer.addEventListener("pointerup", end);
     viewer.addEventListener("pointercancel", end);
