@@ -374,7 +374,7 @@
       (item.date ? "<div><dt>Date</dt><dd>" + esc(formatDate(item.date)) + "</dd></div>" : "") +
       "</dl>" + colorChips(item) +
       '<p class="fiche-actions">' +
-      (item.priceEur ? '<a class="cta" href="' + mail + '">Se renseigner / réserver cette toile</a>' : "") +
+      (item.priceEur ? '<a class="cta" href="' + mail + '">Réserver cette toile</a>' : "") +
       '<button type="button" class="share-btn" data-share>Partager</button></p>' +
       autresToiles(item);
   }
@@ -453,6 +453,7 @@
       if (full.complete && full.naturalWidth) img.src = full.src;
     });
     preload(i - 2); preload(i + 2);
+    if (item && item.images["1600"]) { var big = new Image(); big.src = item.images["1600"]; }
     var item = state.filtered[i];
     if (item && !viewer.hidden) {
       // URL réelle de la toile, sans rechargement : partage direct,
@@ -716,7 +717,7 @@
     viewer.addEventListener("pointerdown", function (event) {
       if (animating) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
-      if (event.target.closest("button, a, input, select, .autres-grid")) return;
+      if (event.target.closest("input, select")) return;
       tracking = true; horizontal = false;
       try { viewer.setPointerCapture(event.pointerId); } catch (e) {}
       startX = event.clientX; startY = event.clientY; dx = 0;
