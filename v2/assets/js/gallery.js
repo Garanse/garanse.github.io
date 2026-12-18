@@ -594,15 +594,14 @@
         "https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe.esm.js");
     }
     pswpLoading.then(function (mod) {
-      var dataSource = state.filtered.map(function (it) {
-        var w = it.pxW || 1080;
-        var h = it.pxH || Math.round(1080 * (it.heightCm || 1) / (it.widthCm || 1));
-        var scale = Math.min(1, 1080 / Math.max(w, h));
-        return { src: it.images["1080"], width: Math.round(w * scale),
-                 height: Math.round(h * scale), alt: it.alt, item: it };
-      });
+      var it = item;
+      var w = it.pxW || (it.heightCm || 100) * 10;
+      var h = it.pxH || (it.widthCm || 100) * 10;
+      var scale = Math.min(1, 1080 / Math.max(w, h));
       var pswp = new mod.default({
-        dataSource: dataSource, index: state.viewerIndex,
+        dataSource: [{ src: it.images["1080"], width: Math.round(w * scale),
+                       height: Math.round(h * scale), alt: it.alt }],
+        index: 0,
         bgOpacity: 1, showHideAnimationType: "zoom",
         showAnimationDuration: 320, hideAnimationDuration: 260,
         getThumbBoundsFn: function () {
@@ -614,12 +613,24 @@
         wheelToZoom: true, pinchToClose: true, closeOnVerticalDrag: true,
         allowPanToNext: false
       });
-      pswp.on("preventDragEvent", function (e) { e.preventDefault(); });
-      pswp.on("change", function () {
-        state.viewerIndex = pswp.currIndex;
-        var it = state.filtered[pswp.currIndex];
-        if (it) history.replaceState({ viewer: pswp.currIndex }, "",
-                                     it.url + location.search);
+      pswp.on("uiRegister", function () {
+        [-1, 1].forEach(function (dir) {
+          pswp.ui.registerElement({
+            name: dir < 0 ? "prev-painting" : "next-painting",
+            order: 9, isButton: true,
+            html: dir < 0 ? "←" : "→",
+            ariaLabel: dir < 0 ? "Toile précédente" : "Toile suivante",
+            onClick: function () {
+              var next = state.viewerIndex + dir;
+              if (next < 0 || next >= state.filtered.length) return;
+              state.viewerIndex = next;
+              var nit = state.filtered[next];
+              history.replaceState({ viewer: next }, "", nit.url + location.search);
+              pswp.close();
+              setTimeout(openZoom, 280);
+            }
+          });
+        });
       });
       activePswp = pswp;
       pswp.on("close", function () { activePswp = null; renderViewer(); });
