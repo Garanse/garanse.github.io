@@ -491,7 +491,18 @@
     if (!viewer.hidden && !(event.state && "viewer" in event.state)) {
       closeViewer(true);
     } else if (viewer.hidden && event.state && "viewer" in event.state) {
-      readURL(); refreshChips(); applyFilters();
+      var toolbar = $("toolbar");
+  window.addEventListener("scroll", function () {
+    toolbar.classList.toggle("compact", window.scrollY > 160);
+    if (window.scrollY <= 160) toolbar.classList.remove("search-open");
+  }, { passive: true });
+  searchInput.addEventListener("focus", function () {
+    toolbar.classList.add("search-open");
+  });
+  searchInput.addEventListener("blur", function () {
+    if (!searchInput.value) toolbar.classList.remove("search-open");
+  });
+  readURL(); refreshChips(); applyFilters();
       var idx = state.filtered.findIndex(function (i) {
         return i.url === location.pathname; });
       if (idx >= 0) openViewer(idx, true);
