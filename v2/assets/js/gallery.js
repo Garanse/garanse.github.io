@@ -286,11 +286,30 @@
 
   function autresToiles(item) {
     if (!state.items) return "";
-    var rel = state.items.filter(function (o) {
-      return o.slug !== item.slug && o.colors.some(function (c) {
-        return item.colors.includes(c); });
-    }).slice(0, 6);
-    if (!rel.length) return "";
+    // Similarité de palette (Jaccard) : couleurs partagées / union.
+    // Disponibles uniquement ; égalités départagées par un mix
+    // récence + proximité de prix.
+    var mine = item.colors;
+    var scored = state.items.filter(function (o) {
+      return o.slug !== item.slug && o.status === "disponible" && o.colors.length;
+    }).map(function (o) {
+      var shared = o.colors.filter(function (c) { return mine.includes(c); }).length;
+      var union = new Set(mine.concat(o.colors)).size;
+      return { o: o, score: union ? shared / union : 0 };
+    }).filter(function (x) { return x.score > 0; });
+    if (!scored.length) return "";
+    var byDate = scored.slice().sort(function (a, b) {
+      return b.o.date.localeCompare(a.o.date); });
+    var byPrice = scored.slice().sort(function (a, b) {
+      return Math.abs((a.o.priceEur || 0) - (item.priceEur || 0)) -
+             Math.abs((b.o.priceEur || 0) - (item.priceEur || 0)); });
+    scored.forEach(function (x) {
+      x.mix = (byDate.indexOf(x) + byPrice.indexOf(x)) / 2;
+    });
+    scored.sort(function (a, b) {
+      return b.score - a.score || a.mix - b.mix;
+    });
+    var rel = scored.slice(0, 6).map(function (x) { return x.o; });
     return '<div class="autres"><h3>Autres toiles</h3><div class="autres-grid">' +
       rel.map(function (o) {
         return '<button type="button" class="autre" data-goto-slug="' + esc(o.slug) +
