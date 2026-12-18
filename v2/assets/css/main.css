@@ -458,3 +458,9 @@ body .pswp__button--share { width: auto !important; color: var(--ink); }
 @media (min-width: 768px) { .toolbar { top: 84px; } }
 .card-img { object-fit: contain; }
 html { scrollbar-gutter: stable; }
+.viewer-brand { font-family: var(--serif, Georgia, serif); font-size: 1.35rem; letter-spacing: .02em; }
+.viewer-top-actions { align-items: center; gap: .8rem; }
+#viewer-counter { color: var(--ink-muted); }
+.fiche-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+.fiche-actions .cta { flex: 1 1 auto; text-align: center; }
+.share-btn { min-height: 52px; padding: .4rem 1.2rem; border: 1px solid var(--ink); border-radius: var(--radius); font-weight: 600; background: var(--bg); }

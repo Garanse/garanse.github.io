@@ -314,7 +314,9 @@
       "<div><dt>Statut</dt><dd>" + (item.priceEur ? "Disponible" : "Vendue") + "</dd></div>" +
       (item.date ? "<div><dt>Date</dt><dd>" + esc(formatDate(item.date)) + "</dd></div>" : "") +
       "</dl>" + colorChips(item) +
-      (item.priceEur ? '<p><a class="cta" href="' + mail + '">Se renseigner / réserver cette toile</a></p>' : "") +
+      '<p class="fiche-actions">' +
+      (item.priceEur ? '<a class="cta" href="' + mail + '">Se renseigner / réserver cette toile</a>' : "") +
+      '<button type="button" class="share-btn" data-share>Partager</button></p>' +
       autresToiles(item);
   }
   /* ---------- Visionneuse : piste coulissante pleine page ----------
@@ -443,18 +445,22 @@
     }, 330);
   }
   $("viewer-close").addEventListener("click", function () { closeViewer(); });
-  $("viewer-share").addEventListener("click", function () {
-    var item = state.filtered[state.viewerIndex];
-    if (!item) return;
-    var data = { title: "Garanse — " + item.quote, url: location.origin + item.url };
-    if (navigator.share) { navigator.share(data).catch(function () {}); }
-    else if (navigator.clipboard) {
-      navigator.clipboard.writeText(data.url);
-      $("viewer-share").textContent = "✓ Lien copié";
-      setTimeout(function () { $("viewer-share").textContent = "⤴ Partager"; }, 2000);
-    }
-  });
   viewer.addEventListener("click", function (event) {
+    var shareBtn = event.target.closest("[data-share]");
+    if (shareBtn) {
+      var item = state.filtered[state.viewerIndex];
+      if (item) {
+        var data = { title: "Garanse — " + item.quote,
+                     url: location.origin + item.url };
+        if (navigator.share) navigator.share(data).catch(function () {});
+        else if (navigator.clipboard) {
+          navigator.clipboard.writeText(data.url);
+          shareBtn.textContent = "Lien copié";
+          setTimeout(function () { shareBtn.textContent = "Partager"; }, 2000);
+        }
+      }
+      return;
+    }
     var autre = event.target.closest("[data-goto-slug]");
     if (autre) {
       var idx = state.filtered.findIndex(function (i) {
