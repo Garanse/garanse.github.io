@@ -385,9 +385,13 @@
   var zoom = { scale: 1, x: 0, y: 0 };
   function panelHTML(item) {
     if (!item) return '<section class="viewer-panel" aria-hidden="true"></section>';
+    var rw = item.pxW || (item.heightCm || 100) * 10;
+    var rh = item.pxH || (item.widthCm || 100) * 10;
     return '<section class="viewer-panel">' +
       '<div class="viewer-stage"><img class="' + (item.round ? "is-round" : "") +
-      '" src="' + esc(item.images["1080"]) + '" alt="' + esc(item.alt) +
+      '" src="' + esc(item.images["480"]) + '" data-full="' + esc(item.images["1080"]) +
+      '" width="' + rw + '" height="' + rh +
+      '" style="aspect-ratio:' + rw + "/" + rh + '" alt="' + esc(item.alt) +
       '" draggable="false"></div>' +
       '<div class="viewer-fiche">' + ficheHTML(item) + "</div></section>";
   }
@@ -605,6 +609,7 @@
         wheelToZoom: true, pinchToClose: true, closeOnVerticalDrag: true,
         allowPanToNext: false
       });
+      pswp.on("preventDragEvent", function (e) { e.preventDefault(); });
       pswp.on("change", function () {
         state.viewerIndex = pswp.currIndex;
         var it = state.filtered[pswp.currIndex];
