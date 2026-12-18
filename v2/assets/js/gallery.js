@@ -27,12 +27,18 @@
   };
   var GROUPS = [
     ["dispo", "Disponibilité"], ["couleur", "Couleur"],
-    ["format", "Format"], ["prix", "Prix"]
+    ["format", "Format"]
   ];
+  var ICONS = {
+    disponible: "✓", vendue: "✕",
+    petit: "▪", moyen: "◼", grand: "⬛",
+    carre: "■", portrait: "▮", paysage: "▬", rond: "●", ovale: "⬭"
+  };
 
   var state = {
     items: null, filtered: [], shown: 0, autoLots: 0,
     filters: { dispo: [], couleur: [], format: [], prix: [] },
+    priceMin: 0, priceMax: 1500,
     q: "", sort: "recent", viewerIndex: -1,
     lastFocus: null
   };
@@ -68,6 +74,8 @@
     });
     state.q = p.get("q") || "";
     state.sort = p.get("tri") || "recent";
+    state.priceMin = parseInt(p.get("prixmin") || "0", 10) || 0;
+    state.priceMax = parseInt(p.get("prixmax") || "1500", 10) || 1500;
     if (searchInput) searchInput.value = state.q;
   }
   function syncURL() {
@@ -79,6 +87,10 @@
     if (state.q) url.searchParams.set("q", state.q); else url.searchParams.delete("q");
     if (state.sort !== "recent") url.searchParams.set("tri", state.sort);
     else url.searchParams.delete("tri");
+    if (state.priceMin > 0) url.searchParams.set("prixmin", state.priceMin);
+    else url.searchParams.delete("prixmin");
+    if (state.priceMax < 1500) url.searchParams.set("prixmax", state.priceMax);
+    else url.searchParams.delete("prixmax");
     url.searchParams.delete("vue");
     history.replaceState(null, "", url);
   }
@@ -92,7 +104,10 @@
       var formats = [item.sizeBucket, item.orientation].filter(Boolean);
       if (!formats.some(function (v) { return f.format.includes(v); })) return false;
     }
-    if (f.prix.length && !f.prix.includes(item.priceBucket)) return false;
+    if (state.priceMin > 0 || state.priceMax < 1500) {
+      if (!item.priceEur || item.priceEur < state.priceMin ||
+          item.priceEur > state.priceMax) return false;
+    }
     if (state.q) {
       var terms = normalize(state.q).split(/\s+/).filter(Boolean);
       var hay = item.searchText || "";
@@ -192,13 +207,35 @@
     var host = $("filters-mobile");
     host.innerHTML = GROUPS.map(function (g) {
       var chips = facetValues(facets, g[0]).map(function (v) {
+        var mark = g[0] === "couleur"
+          ? '<span class="dot" style="background:' + (COLOR_DOTS[v] || "#ccc") + '"></span>'
+          : '<span class="chip-icon" aria-hidden="true">' + (ICONS[v] || "") + "</span>";
         return '<button type="button" class="chip" data-filter-group="' + g[0] +
           '" data-filter-value="' + esc(v) + '" aria-pressed="' +
           (state.filters[g[0]].includes(v) ? "true" : "false") + '">' +
-          esc(label(g[0], v)) + "</button>";
+          mark + esc(label(g[0], v)) + "</button>";
       }).join("");
       return '<div class="filter-group"><h3>' + g[1] + '</h3><div class="chips">' + chips + "</div></div>";
-    }).join("");
+    }).join("") +
+    '<div class="filter-group"><h3>Prix</h3>' +
+    '<div class="price-slider">' +
+    '<label>Min <input type="range" id="price-min" min="0" max="1500" step="10" value="' + state.priceMin + '"></label>' +
+    '<label>Max <input type="range" id="price-max" min="0" max="1500" step="10" value="' + state.priceMax + '"></label>' +
+    '<p class="price-range" id="price-range"></p></div></div>';
+    var minEl = $("price-min"), maxEl = $("price-max");
+    function showRange() {
+      $("price-range").textContent = state.priceMin + " € — " +
+        (state.priceMax >= 1500 ? "1 500 € et +" : state.priceMax + " €");
+    }
+    showRange();
+    minEl.addEventListener("input", function () {
+      state.priceMin = Math.min(parseInt(minEl.value, 10), state.priceMax);
+      minEl.value = state.priceMin; showRange(); applyFilters();
+    });
+    maxEl.addEventListener("input", function () {
+      state.priceMax = Math.max(parseInt(maxEl.value, 10), state.priceMin);
+      maxEl.value = state.priceMax; showRange(); applyFilters();
+    });
   }
   function buildDesktopFilters(facets) {
     var host = $("filters-desktop");
@@ -231,7 +268,7 @@
   }
   function resetFilters() {
     GROUPS.forEach(function (g) { state.filters[g[0]] = []; });
-    state.q = ""; if (searchInput) searchInput.value = "";
+    state.q = ""; state.priceMin = 0; state.priceMax = 1500; if (searchInput) searchInput.value = "";
     refreshChips(); applyFilters();
   }
   $("filters-mobile").addEventListener("click", function (event) {
@@ -490,7 +527,7 @@
         return i.slug === autre.dataset.gotoSlug; });
       if (idx < 0) { // hors filtre courant : repartir du catalogue complet
         state.filters = { dispo: [], couleur: [], format: [], prix: [] };
-        state.q = ""; refreshChips(); applyFilters();
+        state.q = ""; state.priceMin = 0; state.priceMax = 1500; refreshChips(); applyFilters();
         idx = state.filtered.findIndex(function (i) {
           return i.slug === autre.dataset.gotoSlug; });
       }
