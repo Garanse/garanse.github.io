@@ -37,7 +37,7 @@
     items: null, filtered: [], shown: 0, autoLots: 0,
     filters: { dispo: [], couleur: [], format: [], prix: [] },
     priceMin: 0, priceMax: 1500,
-    q: "", sort: "recent", viewerIndex: -1,
+    q: "", sort: "recent", viewerIndex: -1, depth: 0,
     lastFocus: null
   };
 
@@ -463,6 +463,7 @@
       var qs = clean.toString();
       history.pushState({ viewer: index }, "",
         state.filtered[index].url + (qs ? "?" + qs : ""));
+      state.depth += 1;
     }
     renderViewer();
     $("viewer-close").focus();
@@ -478,7 +479,13 @@
   function closeViewer(fromPop) {
     viewer.hidden = true;
     document.body.style.overflow = "";
-    if (!fromPop) history.back();
+    if (!fromPop) {
+      var d = Math.max(state.depth, 1);
+      state.depth = 0;
+      history.go(-d);
+    } else {
+      state.depth = Math.max(state.depth - 1, 0);
+    }
     setTimeout(function () {
       var p = new URLSearchParams(location.search);
       if (p.has("oeuvre")) {
@@ -571,6 +578,7 @@
         state.viewerIndex = idx;
         history.pushState({ viewer: idx }, "",
           state.filtered[idx].url + location.search);
+        state.depth += 1;
         renderViewer();
       }
       return;
