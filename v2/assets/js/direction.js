@@ -56,3 +56,10 @@
   }
   reflect();
 })();
+(function () {
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY;
+    if (y > 260) document.body.classList.add("scrolled");
+    else if (y < 80) document.body.classList.remove("scrolled");
+  }, { passive: true });
+})();

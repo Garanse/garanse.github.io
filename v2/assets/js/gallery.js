@@ -665,7 +665,11 @@
           var img = currentImg();
           if (!img) return null;
           var r = img.getBoundingClientRect();
-          return { x: r.left, y: r.top + window.scrollY, w: r.width };
+          var ratio = (img.naturalWidth || w) / (img.naturalHeight || h);
+          var pw = Math.min(r.width, r.height * ratio);
+          var ph = pw / ratio;
+          return { x: r.left + (r.width - pw) / 2,
+                   y: r.top + (r.height - ph) / 2 + window.scrollY, w: pw };
         },
         wheelToZoom: true, pinchToClose: true, closeOnVerticalDrag: true,
         allowPanToNext: false

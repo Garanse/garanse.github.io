@@ -528,3 +528,11 @@ html { scrollbar-gutter: stable; }
 .toolbar.compact .sort-label { flex: 1 1 auto; min-width: 0; }
 .toolbar.compact .sort-label select { max-width: none; width: 100%; }
 .fiche-actions .cta { white-space: nowrap; }
+@media (max-width: 899px) {
+  .site-header { flex-wrap: wrap; height: auto; min-height: 84px; }
+  .nav-toggle { display: none; }
+  .site-nav { display: flex; flex-basis: 100%; gap: .4rem 1.1rem; flex-wrap: wrap; position: static; padding: 0; border: 0; }
+  body.scrolled .nav-toggle { display: block; }
+  body.scrolled .site-nav { display: none; }
+  body.scrolled .site-nav.open { display: flex; flex-direction: column; }
+}
