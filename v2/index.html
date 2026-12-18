@@ -34,7 +34,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="/v2/assets/css/main.css?v=1797584214">
+<link rel="stylesheet" href="/v2/assets/css/main.css?v=1797584365">
 <script>
 /* Direction visuelle : appliquée avant le premier rendu (pas de flash).
    ?direction=N prime, sinon choix mémorisé, sinon direction 1.
@@ -735,7 +735,9 @@
   <div class="viewer-top">
     <span class="viewer-brand">Garanse</span>
     <span class="viewer-top-actions">
+      <button type="button" id="viewer-prev" class="viewer-arrow" aria-label="Toile précédente">←</button>
       <span id="viewer-counter" aria-live="polite"></span>
+      <button type="button" id="viewer-next" class="viewer-arrow" aria-label="Toile suivante">→</button>
       <button type="button" id="viewer-close" aria-label="Fermer">✕</button>
     </span>
   </div>
@@ -743,8 +745,6 @@
   <div class="viewer-viewport">
     <div class="viewer-track" id="viewer-track"></div>
   </div>
-  <button type="button" id="viewer-prev" class="viewer-nav prev" aria-label="Toile précédente">←</button>
-  <button type="button" id="viewer-next" class="viewer-nav next" aria-label="Toile suivante">→</button>
 </div>
 
 <button type="button" id="back-top" class="back-top" hidden aria-label="Retour en haut">↑</button>
@@ -772,7 +772,7 @@
   </div>
 </div>
 
-<script src="/v2/assets/js/direction.js?v=1797584214" defer></script>
-<script src="/v2/assets/js/gallery.js?v=1797584214" defer></script>
+<script src="/v2/assets/js/direction.js?v=1797584365" defer></script>
+<script src="/v2/assets/js/gallery.js?v=1797584365" defer></script>
 </body>
 </html>
