@@ -412,7 +412,17 @@
     if (!fromPop) history.back();
     if (state.lastFocus) state.lastFocus.focus();
   }
+  var activePswp = null;
   addEventListener("popstate", function (event) {
+    if (activePswp) {
+      // Geste retour navigateur dans PhotoSwipe : fermer le zoom et
+      // rester sur la toile, comme le bouton Fermer.
+      var item = state.filtered[state.viewerIndex];
+      if (item) history.pushState({ viewer: state.viewerIndex }, "",
+                                  item.url + location.search);
+      activePswp.close();
+      return;
+    }
     if (!viewer.hidden && !(event.state && "viewer" in event.state)) {
       closeViewer(true);
     }
@@ -504,7 +514,8 @@
         if (it) history.replaceState({ viewer: pswp.currIndex }, "",
                                      it.url + location.search);
       });
-      pswp.on("close", function () { renderViewer(); });
+      activePswp = pswp;
+      pswp.on("close", function () { activePswp = null; renderViewer(); });
       pswp.init();
     }).catch(function () {});
   }
