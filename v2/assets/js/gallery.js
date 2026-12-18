@@ -458,7 +458,14 @@
       if (idx >= 0) { state.viewerIndex = idx; renderViewer(); }
       return;
     }
-    if (event.target.closest(".viewer-stage img")) { openZoom(); return; }
+    var imgEl = currentImg();
+    if (imgEl) {
+      var r = imgEl.getBoundingClientRect();
+      if (event.clientX >= r.left && event.clientX <= r.right &&
+          event.clientY >= r.top && event.clientY <= r.bottom) {
+        openZoom(); return;
+      }
+    }
     var chip = event.target.closest("[data-color-filter]");
     if (!chip) return;
     state.filters.couleur = [chip.dataset.colorFilter];
