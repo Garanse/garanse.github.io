@@ -59,7 +59,8 @@
 (function () {
   window.addEventListener("scroll", function () {
     var y = window.scrollY;
-    if (y > 120) document.body.classList.add("scrolled");
-    else if (y < 40) document.body.classList.remove("scrolled");
+    var toolbar = document.querySelector(".toolbar");
+    if (y > 120) { document.body.classList.add("scrolled"); if (toolbar) toolbar.classList.add("compact"); }
+    else if (y < 40) { document.body.classList.remove("scrolled"); if (toolbar) toolbar.classList.remove("compact"); }
   }, { passive: true });
 })();

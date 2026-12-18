@@ -588,3 +588,7 @@ html { scrollbar-gutter: stable; }
     .site-nav, .toolbar, .nav-toggle { transition: none; }
   }
 }
+@media (max-width: 899px) {
+  :root { --header-h: 118px; --header-h-compact: 62px; }
+  .toolbar { background: var(--bg); margin-top: -1px; }
+}
