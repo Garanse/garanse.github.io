@@ -524,3 +524,4 @@ html { scrollbar-gutter: stable; }
   .autres-grid { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; }
   .autres-grid .autre { flex: none; }
 }
+@media (max-width: 720px) { .toolbar { min-height: 60px; } }
