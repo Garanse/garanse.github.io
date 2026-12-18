@@ -578,7 +578,7 @@
       state.viewerIndex += step;
       animating = false;
       renderViewer();
-    }, 330);
+    }, 270);
   }
   $("viewer-close").addEventListener("click", function () { closeViewer(); });
   viewer.addEventListener("click", function (event) {
@@ -751,7 +751,7 @@
         event.preventDefault();
         var kill = function (e) { e.stopPropagation(); e.preventDefault(); };
         viewer.addEventListener("click", kill, { capture: true, once: true });
-        setTimeout(function () { viewer.removeEventListener("click", kill, { capture: true }); }, 350);
+        setTimeout(function () { viewer.removeEventListener("click", kill, { capture: true }); }, 80);
       }
     }
     viewer.addEventListener("pointerup", end);
