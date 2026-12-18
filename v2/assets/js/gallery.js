@@ -157,7 +157,7 @@
 
   /* ---------- Rendu grille (lots plafonnés) ---------- */
   function cardHTML(item) {
-    var meta = esc(item.medium) + " · " + esc(item.dimensionsLabel) +
+    var meta = esc(item.dimensionsLabel) +
       (item.priceEur ? ' · <span class="price">' + fmtPrice(item.priceEur) + "</span>"
                      : ' <span class="badge sold">Vendue</span>');
     return '<article class="card"><a class="card-link" href="' + esc(item.url) +
@@ -470,6 +470,8 @@
     try {
       var hintCount = parseInt(localStorage.getItem("garanse-swipe-hint") || "0", 10);
       if (hintCount < 3) {
+        $("viewer-hint").textContent = window.matchMedia("(pointer: coarse)").matches
+          ? "← Glissez pour changer de toile →" : "Flèches ← → · Échap pour fermer";
         $("viewer-hint").hidden = false;
         localStorage.setItem("garanse-swipe-hint", String(hintCount + 1));
         setTimeout(function () { $("viewer-hint").hidden = true; }, 4000);
