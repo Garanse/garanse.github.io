@@ -624,7 +624,7 @@
       }
     }
     if (!viewer.hidden) {
-      if (event.key === "Escape") closeViewer();
+      if (event.key === "Escape" && !activePswp) closeViewer();
       if (event.key === "ArrowLeft") stepViewer(-1);
       if (event.key === "ArrowRight") stepViewer(1);
     }
