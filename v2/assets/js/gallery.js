@@ -553,7 +553,7 @@
       closeViewer(true);
     } else if ((event.state && "viewer" in event.state) ||
 
-               /\/\d{4}\/\d{2}\/\d{2}\//.test(location.pathname)) {
+               /\/toiles\//.test(location.pathname)) {
       readURL(); refreshChips(); applyFilters();
       var idx = state.filtered.findIndex(function (i) {
         return i.url === location.pathname; });
