@@ -765,8 +765,12 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   var toolbar = $("toolbar");
   window.addEventListener("scroll", function () {
-    toolbar.classList.toggle("compact", window.scrollY > 160);
-    if (window.scrollY <= 160) toolbar.classList.remove("search-open");
+    var y = window.scrollY;
+    if (y > 260) toolbar.classList.add("compact");
+    else if (y < 80) {
+      toolbar.classList.remove("compact");
+      toolbar.classList.remove("search-open");
+    }
   }, { passive: true });
   searchInput.addEventListener("focus", function () {
     toolbar.classList.add("search-open");
