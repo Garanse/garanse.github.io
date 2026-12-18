@@ -626,25 +626,6 @@
         wheelToZoom: true, pinchToClose: true, closeOnVerticalDrag: true,
         allowPanToNext: false
       });
-      pswp.on("uiRegister", function () {
-        [-1, 1].forEach(function (dir) {
-          pswp.ui.registerElement({
-            name: dir < 0 ? "prev-painting" : "next-painting",
-            order: 9, isButton: true,
-            html: dir < 0 ? "←" : "→",
-            ariaLabel: dir < 0 ? "Toile précédente" : "Toile suivante",
-            onClick: function () {
-              var next = state.viewerIndex + dir;
-              if (next < 0 || next >= state.filtered.length) return;
-              state.viewerIndex = next;
-              var nit = state.filtered[next];
-              history.replaceState({ viewer: next }, "", nit.url + location.search);
-              pswp.close();
-              setTimeout(openZoom, 280);
-            }
-          });
-        });
-      });
       activePswp = pswp;
       pswp.on("close", function () { activePswp = null; renderViewer(); });
       pswp.init();
