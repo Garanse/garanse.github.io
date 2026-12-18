@@ -409,12 +409,12 @@
       history.replaceState({ viewer: i }, "", item.url + location.search);
     }
   }
-  function openViewer(index) {
+  function openViewer(index, noPush) {
     state.viewerIndex = index;
     state.lastFocus = document.activeElement;
     viewer.hidden = false;
     document.body.style.overflow = "hidden";
-    history.pushState({ viewer: index }, "", state.filtered[index].url + location.search);
+    if (!noPush) history.pushState({ viewer: index }, "", state.filtered[index].url + location.search);
     renderViewer();
     $("viewer-close").focus();
     try {
@@ -445,6 +445,11 @@
     }
     if (!viewer.hidden && !(event.state && "viewer" in event.state)) {
       closeViewer(true);
+    } else if (viewer.hidden && event.state && "viewer" in event.state) {
+      readURL(); refreshChips(); applyFilters();
+      var idx = state.filtered.findIndex(function (i) {
+        return i.url === location.pathname; });
+      if (idx >= 0) openViewer(idx, true);
     }
   });
   function canStep(step) {
@@ -503,7 +508,11 @@
     var chip = event.target.closest("[data-color-filter]");
     if (!chip) return;
     state.filters.couleur = [chip.dataset.colorFilter];
-    refreshChips(); applyFilters(); closeViewer();
+    refreshChips(); applyFilters();
+    // Entrée d'historique propre : Retour ramène à la toile regardée.
+    viewer.hidden = true;
+    document.body.style.overflow = "";
+    history.pushState(null, "", BASE + "/" + location.search);
   });
 
   /* Zoom : PhotoSwipe sur la seule toile affichée, retour au viewer swipe. */
