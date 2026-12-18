@@ -116,8 +116,7 @@
   function updateCounter() {
     var n = state.filtered.length;
     counter.textContent = n === 0 ? "Aucune toile"
-      : (state.shown < n ? state.shown + " / " + n + " toiles"
-                         : n + (n > 1 ? " toiles" : " toile"));
+      : n + (n > 1 ? " toiles" : " toile");
     renderPills();
     emptyState.hidden = n !== 0;
     var apply = $("filters-apply");
