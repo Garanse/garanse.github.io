@@ -521,11 +521,19 @@
       }
       var card = grid.querySelector('[data-open-artwork="' + item.slug + '"]');
       if (card) {
-        [50, 250, 600, 1200, 2000].forEach(function (ms) {
-          setTimeout(function () {
+        var timers = [50, 300].map(function (ms) {
+          return setTimeout(function () {
             card.scrollIntoView({ block: "center" });
           }, ms);
         });
+        var cancel = function () {
+          timers.forEach(clearTimeout);
+          window.removeEventListener("touchstart", cancel);
+          window.removeEventListener("wheel", cancel);
+        };
+        window.addEventListener("touchstart", cancel, { passive: true });
+        window.addEventListener("wheel", cancel, { passive: true });
+        setTimeout(cancel, 700);
         return;
       }
     }
