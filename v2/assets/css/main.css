@@ -457,3 +457,4 @@ body .pswp__button--share { width: auto !important; color: var(--ink); }
 .toolbar { top: 84px; margin-bottom: 1rem; }
 @media (min-width: 768px) { .toolbar { top: 84px; } }
 .card-img { object-fit: contain; }
+html { scrollbar-gutter: stable; }
