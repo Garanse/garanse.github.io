@@ -479,6 +479,14 @@
     viewer.hidden = true;
     document.body.style.overflow = "";
     if (!fromPop) history.back();
+    setTimeout(function () {
+      var p = new URLSearchParams(location.search);
+      if (p.has("oeuvre")) {
+        p.delete("oeuvre");
+        var qs = p.toString();
+        history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+      }
+    }, 50);
     // Revenir dans la galerie à l'emplacement de la toile fermée.
     var item = state.filtered[state.viewerIndex];
     if (item) {
