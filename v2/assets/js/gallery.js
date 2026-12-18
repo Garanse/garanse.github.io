@@ -691,7 +691,7 @@
     viewer.addEventListener("pointerdown", function (event) {
       if (animating) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
-      if (event.target.closest("button, a, input, select")) return;
+      if (event.target.closest("button, a, input, select, .autres-grid")) return;
       tracking = true; horizontal = false;
       try { viewer.setPointerCapture(event.pointerId); } catch (e) {}
       startX = event.clientX; startY = event.clientY; dx = 0;
