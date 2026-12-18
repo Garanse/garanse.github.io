@@ -59,7 +59,14 @@
 (function () {
   window.addEventListener("scroll", function () {
     var y = window.scrollY;
-    if (y > 260) document.body.classList.add("scrolled");
-    else if (y < 80) document.body.classList.remove("scrolled");
+    var header = document.querySelector(".site-header");
+    var before = header ? header.offsetHeight : 0;
+    if (y > 260 && !document.body.classList.contains("scrolled")) {
+      document.body.classList.add("scrolled");
+      if (header) window.scrollBy(0, header.offsetHeight - before);
+    } else if (y < 80 && document.body.classList.contains("scrolled")) {
+      document.body.classList.remove("scrolled");
+      if (header) window.scrollBy(0, header.offsetHeight - before);
+    }
   }, { passive: true });
 })();
