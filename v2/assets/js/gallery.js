@@ -97,7 +97,7 @@
   function matches(item) {
     var f = state.filters;
     if (f.dispo.length && !f.dispo.includes(item.status)) return false;
-    if (f.couleur.length && !item.colors.some(function (c) { return f.couleur.includes(c); })) return false;
+    if (f.couleur.length && !f.couleur.every(function (c) { return item.colors.includes(c); })) return false;
     if (f.format.length) {
       var formats = [item.sizeBucket, item.orientation].filter(Boolean);
       if (!formats.some(function (v) { return f.format.includes(v); })) return false;
