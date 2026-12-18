@@ -637,9 +637,9 @@
       var it = item;
       var w = it.pxW || (it.heightCm || 100) * 10;
       var h = it.pxH || (it.widthCm || 100) * 10;
-      var scale = Math.min(1, 1080 / Math.max(w, h));
+      var scale = Math.min(1, 1600 / Math.max(w, h));
       var pswp = new mod.default({
-        dataSource: [{ src: it.images["1080"],
+        dataSource: [{ src: it.images["1600"] || it.images["1080"],
                        msrc: (currentImg() && currentImg().src) || it.images["480"],
                        width: Math.round(w * scale),
                        height: Math.round(h * scale), alt: it.alt }],
