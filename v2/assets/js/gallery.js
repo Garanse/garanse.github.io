@@ -451,7 +451,13 @@
     state.lastFocus = document.activeElement;
     viewer.hidden = false;
     document.body.style.overflow = "hidden";
-    if (!noPush) history.pushState({ viewer: index }, "", state.filtered[index].url + location.search);
+    if (!noPush) {
+      var clean = new URLSearchParams(location.search);
+      clean.delete("oeuvre");
+      var qs = clean.toString();
+      history.pushState({ viewer: index }, "",
+        state.filtered[index].url + (qs ? "?" + qs : ""));
+    }
     renderViewer();
     $("viewer-close").focus();
     try {

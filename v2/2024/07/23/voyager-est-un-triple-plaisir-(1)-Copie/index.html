@@ -34,7 +34,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="/v2/assets/css/main.css?v=1797584365">
+<link rel="stylesheet" href="/v2/assets/css/main.css?v=1797584496">
 <script>
 /* Direction visuelle : appliquée avant le premier rendu (pas de flash).
    ?direction=N prime, sinon choix mémorisé, sinon direction 1.
@@ -107,6 +107,16 @@
     </nav>
   </div>
 </article>
+<script>
+/* Arrivée directe sur l'URL d'une toile : ouvrir la visionneuse
+   exactement comme un tap dans la galerie (le contenu statique
+   ci-dessus reste servi aux robots et sans JS). */
+(function () {
+  var params = new URLSearchParams(location.search);
+  params.set("oeuvre", "voyager-est-un-triple-plaisir (1) - Copie");
+  location.replace("/v2/?" + params.toString());
+})();
+</script>
 
 </main>
 <footer class="site-footer">
@@ -131,7 +141,7 @@
   </div>
 </div>
 
-<script src="/v2/assets/js/direction.js?v=1797584365" defer></script>
+<script src="/v2/assets/js/direction.js?v=1797584496" defer></script>
 
 </body>
 </html>
