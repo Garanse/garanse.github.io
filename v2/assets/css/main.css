@@ -574,3 +574,17 @@ html { scrollbar-gutter: stable; }
   body.scrolled .brand small { opacity: 1; }
   .brand, .nav-toggle { opacity: 1; visibility: visible; }
 }
+@media (max-width: 899px) {
+  :root { --header-h: 132px; --header-h-compact: 76px; }
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--bg);
+    transition: box-shadow .3s ease; will-change: transform; }
+  .site-nav { transition: max-height .3s cubic-bezier(.4,0,.2,1), opacity .2s ease; }
+  .toolbar { position: sticky; top: var(--header-h); z-index: 45; background: var(--bg);
+    transition: top .3s cubic-bezier(.4,0,.2,1); }
+  body.scrolled .toolbar { top: var(--header-h-compact); }
+  body.scrolled .site-header { box-shadow: 0 1px 0 var(--border); }
+  .nav-toggle { transition: opacity .2s ease, transform .3s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav, .toolbar, .nav-toggle { transition: none; }
+  }
+}
