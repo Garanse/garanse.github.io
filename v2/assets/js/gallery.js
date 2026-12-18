@@ -468,6 +468,15 @@
       state.depth += 1;
     }
     renderViewer();
+    if (!pswpLoading) {
+      var css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe.css";
+      document.head.appendChild(css);
+      pswpLoading = import(
+        "https://cdn.jsdelivr.net/npm/photoswipe@5/dist/photoswipe.esm.js");
+      pswpLoading.catch(function () { pswpLoading = null; });
+    }
     $("viewer-close").focus();
     try {
       var hintCount = parseInt(localStorage.getItem("garanse-swipe-hint") || "0", 10);
@@ -630,7 +639,9 @@
       var h = it.pxH || (it.widthCm || 100) * 10;
       var scale = Math.min(1, 1080 / Math.max(w, h));
       var pswp = new mod.default({
-        dataSource: [{ src: it.images["1080"], width: Math.round(w * scale),
+        dataSource: [{ src: it.images["1080"],
+                       msrc: (currentImg() && currentImg().src) || it.images["480"],
+                       width: Math.round(w * scale),
                        height: Math.round(h * scale), alt: it.alt }],
         index: 0,
         bgOpacity: 1, showHideAnimationType: "zoom",
