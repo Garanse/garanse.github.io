@@ -554,7 +554,12 @@
         idx = state.filtered.findIndex(function (i) {
           return i.slug === autre.dataset.gotoSlug; });
       }
-      if (idx >= 0) { state.viewerIndex = idx; renderViewer(); }
+      if (idx >= 0) {
+        state.viewerIndex = idx;
+        history.pushState({ viewer: idx }, "",
+          state.filtered[idx].url + location.search);
+        renderViewer();
+      }
       return;
     }
     var imgEl = currentImg();
