@@ -31,8 +31,6 @@
   ];
   var ICONS = {
     disponible: "✓", vendue: "✕",
-    petit: "▪", moyen: "◼", grand: "⬛",
-    carre: "■", portrait: "▮", paysage: "▬", rond: "●", ovale: "⬭"
   };
 
   var state = {
@@ -209,7 +207,7 @@
       var chips = facetValues(facets, g[0]).map(function (v) {
         var mark = g[0] === "couleur"
           ? '<span class="dot" style="background:' + (COLOR_DOTS[v] || "#ccc") + '"></span>'
-          : '<span class="chip-icon" aria-hidden="true">' + (ICONS[v] || "") + "</span>";
+          : (ICONS[v] ? '<span class="chip-icon" aria-hidden="true">' + ICONS[v] + "</span>" : "");
         return '<button type="button" class="chip" data-filter-group="' + g[0] +
           '" data-filter-value="' + esc(v) + '" aria-pressed="' +
           (state.filters[g[0]].includes(v) ? "true" : "false") + '">' +
@@ -218,14 +216,18 @@
       return '<div class="filter-group"><h3>' + g[1] + '</h3><div class="chips">' + chips + "</div></div>";
     }).join("") +
     '<div class="filter-group"><h3>Prix</h3>' +
-    '<div class="price-slider">' +
-    '<label>Min <input type="range" id="price-min" min="0" max="1500" step="10" value="' + state.priceMin + '"></label>' +
-    '<label>Max <input type="range" id="price-max" min="0" max="1500" step="10" value="' + state.priceMax + '"></label>' +
-    '<p class="price-range" id="price-range"></p></div></div>';
+    '<div class="price-slider"><div class="dual-range">' +
+    '<div class="dual-track"></div><div class="dual-fill" id="price-fill"></div>' +
+    '<input type="range" id="price-min" min="0" max="1500" step="10" value="' + state.priceMin + '" aria-label="Prix minimum">' +
+    '<input type="range" id="price-max" min="0" max="1500" step="10" value="' + state.priceMax + '" aria-label="Prix maximum">' +
+    '</div><p class="price-range" id="price-range"></p></div></div>';
     var minEl = $("price-min"), maxEl = $("price-max");
     function showRange() {
       $("price-range").textContent = state.priceMin + " € — " +
         (state.priceMax >= 1500 ? "1 500 € et +" : state.priceMax + " €");
+      var fill = $("price-fill");
+      fill.style.left = (state.priceMin / 15) + "%";
+      fill.style.right = (100 - state.priceMax / 15) + "%";
     }
     showRange();
     minEl.addEventListener("input", function () {
