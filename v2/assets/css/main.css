@@ -592,3 +592,9 @@ html { scrollbar-gutter: stable; }
   :root { --header-h: 118px; --header-h-compact: 62px; }
   .toolbar { background: var(--bg); margin-top: -1px; }
 }
+@media (max-width: 899px) {
+  .toolbar { max-height: 150px; overflow: hidden;
+    transition: top .45s cubic-bezier(.4,0,.2,1), max-height .45s cubic-bezier(.4,0,.2,1), padding .45s ease; }
+  .toolbar.compact { max-height: 76px; }
+  .site-nav { transition: max-height .45s cubic-bezier(.4,0,.2,1), opacity .3s ease; }
+}
