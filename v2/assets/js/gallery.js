@@ -172,7 +172,9 @@
       ' srcset="' + esc(item.images["240"]) + ' 240w, ' + esc(item.images["360"]) +
       ' 360w, ' + esc(item.images["480"]) + ' 480w, ' + esc(item.images["720"]) + ' 720w"' +
       ' sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"' +
-      ' alt="' + esc(item.alt) + '" loading="lazy" decoding="async"></span>' +
+      ' width="' + (item.pxW || (item.heightCm || 100) * 10) +
+      '" height="' + (item.pxH || (item.widthCm || 100) * 10) +
+      '" alt="' + esc(item.alt) + '" loading="lazy" decoding="async"></span>' +
       '<span class="card-caption"><span class="quote">« ' + esc(item.quote) + ' »</span>' +
       (item.quoteAuthor ? '<span class="quote-author">— ' + esc(item.quoteAuthor) + "</span>" : "") +
       '<span class="meta">' + meta + "</span></span></a></article>";
@@ -504,7 +506,7 @@
       }
       var card = grid.querySelector('[data-open-artwork="' + item.slug + '"]');
       if (card) {
-        [50, 250, 600].forEach(function (ms) {
+        [50, 250, 600, 1200, 2000].forEach(function (ms) {
           setTimeout(function () {
             card.scrollIntoView({ block: "center" });
           }, ms);
