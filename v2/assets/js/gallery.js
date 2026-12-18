@@ -308,7 +308,7 @@
   });
 
   /* ---------- Fiche visionneuse ---------- */
-  var COLOR_DOTS = { bleu: "#2f5d8a", violet: "#7d4fa3", jaune: "#d9a441",
+  var COLOR_DOTS = { marines: "#1d4e6b", bleu: "#2f5d8a", violet: "#7d4fa3", jaune: "#d9a441",
     orange: "#d97b36", vert: "#4d7c4d", rouge: "#b03a2e", rose: "#d48aa6",
     marron: "#7a4a2b", gris: "#8a8a8a", blanc: "#f2f2f2", noir: "#222222" };
   function formatDate(iso) {
