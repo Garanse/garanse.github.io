@@ -622,3 +622,7 @@ body.scrolled .site-header .toolbar { padding: .45rem 0; }
   .expo-year h1, .yearnav { margin-bottom: .6rem; }
   .contact-card { min-height: 0; }
 }
+@media (max-width: 899px) {
+  .site-nav { transition: none; }
+  .toolbar { transition: max-height .3s ease, padding .3s ease; }
+}
