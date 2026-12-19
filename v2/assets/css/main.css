@@ -643,3 +643,10 @@ body.scrolled .site-header .toolbar { padding: .45rem 0; }
   .nav-toggle { display: block; }
   body.scrolled .nav-toggle::before { content: none; }
 }
+@media (min-width: 900px) {
+  .toolbar, .toolbar.compact { flex-wrap: wrap; max-height: none; }
+  .toolbar.compact .search { flex: 1 1 16rem; width: auto; }
+  .toolbar.compact .search input { width: 100%; padding: 0 .9rem 0 2.4rem; color: inherit; }
+  .toolbar.compact .search input::placeholder { color: inherit; }
+  .toolbar.compact #counter { display: block; }
+}
