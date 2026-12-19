@@ -88,6 +88,10 @@
     });
   }
   sel.addEventListener("change", paint);
+  sel.addEventListener("focus", function () {
+    Array.prototype.forEach.call(sel.options, function (o) { o.textContent = labels[o.value]; });
+  });
+  sel.addEventListener("blur", paint);
   new MutationObserver(paint).observe(document.querySelector(".toolbar"), { attributes: true, attributeFilter: ["class"] });
   paint();
 })();
