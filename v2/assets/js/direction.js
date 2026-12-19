@@ -67,7 +67,9 @@
     } else if (y < 24 && document.body.classList.contains("scrolled")) {
       document.body.classList.remove("scrolled"); if (toolbar) toolbar.classList.remove("compact");
     } else return;
+    [header, toolbar].forEach(function (el) { if (el) el.style.transition = "none"; });
     var after = (header ? header.offsetHeight : 0) + (toolbar ? toolbar.offsetHeight : 0);
+    [header, toolbar].forEach(function (el) { if (el) el.style.transition = ""; });
     window.scrollBy(0, after - before);
   }, { passive: true });
 })();
