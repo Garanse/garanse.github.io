@@ -60,7 +60,14 @@
   window.addEventListener("scroll", function () {
     var y = window.scrollY;
     var toolbar = document.querySelector(".toolbar");
-    if (y > 120) { document.body.classList.add("scrolled"); if (toolbar) toolbar.classList.add("compact"); }
-    else if (y < 40) { document.body.classList.remove("scrolled"); if (toolbar) toolbar.classList.remove("compact"); }
+    var header = document.querySelector(".site-header");
+    var before = (header ? header.offsetHeight : 0) + (toolbar ? toolbar.offsetHeight : 0);
+    if (y > 120 && !document.body.classList.contains("scrolled")) {
+      document.body.classList.add("scrolled"); if (toolbar) toolbar.classList.add("compact");
+    } else if (y < 40 && document.body.classList.contains("scrolled")) {
+      document.body.classList.remove("scrolled"); if (toolbar) toolbar.classList.remove("compact");
+    } else return;
+    var after = (header ? header.offsetHeight : 0) + (toolbar ? toolbar.offsetHeight : 0);
+    window.scrollBy(0, after - before);
   }, { passive: true });
 })();
