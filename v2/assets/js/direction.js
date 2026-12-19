@@ -57,26 +57,12 @@
   reflect();
 })();
 (function () {
-  var ticking = false;
-  function update() {
-    ticking = false;
-    if (window.innerWidth > 899) return;
-    var y = Math.max(0, window.scrollY);
-    var p = Math.min(y / 140, 1);
-    var nav = document.getElementById("site-nav");
-    var header = document.querySelector(".site-header");
-    if (nav && header && nav.parentElement === header && window.innerWidth <= 899) {
-      header.after(nav);
-    }
-    var toolbar = document.querySelector(".toolbar");
-    if (nav) { nav.style.maxHeight = ""; nav.style.opacity = ""; }
-    document.body.classList.toggle("scrolled", p > 0.85);
-    if (toolbar) {
-      toolbar.classList.toggle("compact", y > 220);
-    }
-  }
+  var toolbar = document.querySelector(".toolbar");
+  if (!toolbar) return;
   window.addEventListener("scroll", function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    if (window.innerWidth > 899) { toolbar.classList.remove("compact"); return; }
+    var y = window.scrollY;
+    if (y > 300) toolbar.classList.add("compact");
+    else if (y < 240) toolbar.classList.remove("compact");
   }, { passive: true });
-  update();
 })();
