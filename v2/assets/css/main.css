@@ -564,3 +564,9 @@ html { scrollbar-gutter: stable; }
     padding: .4rem 2rem; border-bottom: 1px solid var(--border); }
   .toolbar { top: 104px; }
 }
+@media (max-width: 899px) {
+  .toolbar.compact .search { flex: 1 1 auto; width: auto; }
+  .toolbar.compact .search input { width: 100%; padding: 0 .7rem 0 2.4rem; color: inherit; }
+  .toolbar.compact .search input::placeholder { color: var(--ink-muted); }
+  .toolbar.compact .sort-label { flex: 0 1 7.5rem; }
+}

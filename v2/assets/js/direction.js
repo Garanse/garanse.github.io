@@ -70,7 +70,8 @@
   window.addEventListener("scroll", function () {
     if (window.innerWidth > 899) { toolbar.classList.remove("compact"); return; }
     var y = window.scrollY;
-    if (y > 300) toolbar.classList.add("compact");
-    else if (y < 240) toolbar.classList.remove("compact");
+    var input = document.getElementById("search-input");
+    if (y > 300) { toolbar.classList.add("compact"); if (input) input.placeholder = "Rechercher"; }
+    else if (y < 240) { toolbar.classList.remove("compact"); if (input) input.placeholder = "Citation, auteur, couleur…"; }
   }, { passive: true });
 })();
