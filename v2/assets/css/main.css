@@ -598,3 +598,12 @@ html { scrollbar-gutter: stable; }
   .toolbar.compact { max-height: 76px; }
   .site-nav { transition: max-height .45s cubic-bezier(.4,0,.2,1), opacity .3s ease; }
 }
+.site-header { flex-wrap: wrap; }
+.site-header .toolbar { flex-basis: 100%; position: static; margin: 0; padding: .65rem 0;
+  border-top: 1px solid var(--border); border-bottom: 0; max-height: 150px; overflow: hidden;
+  transition: max-height .45s cubic-bezier(.4,0,.2,1), padding .45s ease; }
+body.scrolled .site-header .toolbar { padding: .45rem 0; }
+@media (max-width: 899px) {
+  .site-header .toolbar.compact { max-height: 76px; }
+  .gallery-head h1 { margin: .8rem 0 .4rem; }
+}
