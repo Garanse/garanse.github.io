@@ -73,7 +73,6 @@
     document.body.classList.toggle("scrolled", p > 0.85);
     if (toolbar) {
       toolbar.classList.toggle("compact", y > 220);
-      toolbar.style.maxHeight = (150 - p * 74) + "px";
     }
   }
   window.addEventListener("scroll", function () {

@@ -657,3 +657,6 @@ body.scrolled .site-header .toolbar { padding: .45rem 0; }
   .toolbar { top: 56px; }
   body.scrolled #site-nav.open { top: 56px; }
 }
+@media (max-width: 899px) {
+  .toolbar { max-height: none; overflow: visible; background: var(--bg); }
+}
