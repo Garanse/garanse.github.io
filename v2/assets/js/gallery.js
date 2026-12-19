@@ -793,14 +793,6 @@
   }
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   var toolbar = $("toolbar");
-  window.addEventListener("scroll", function () {
-    var y = window.scrollY;
-    if (y > 64) toolbar.classList.add("compact");
-    else if (y < 24) {
-      toolbar.classList.remove("compact");
-      toolbar.classList.remove("search-open");
-    }
-  }, { passive: true });
   searchInput.addEventListener("focus", function () {
     toolbar.classList.add("search-open");
   });
