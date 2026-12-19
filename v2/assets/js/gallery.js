@@ -793,8 +793,6 @@
   }
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   var toolbar = $("toolbar");
-  var headerEl = document.querySelector(".site-header");
-  if (toolbar && headerEl) headerEl.appendChild(toolbar);
   window.addEventListener("scroll", function () {
     var y = window.scrollY;
     if (y > 120) toolbar.classList.add("compact");

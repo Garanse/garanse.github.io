@@ -607,3 +607,8 @@ body.scrolled .site-header .toolbar { padding: .45rem 0; }
   .site-header .toolbar.compact { max-height: 76px; }
   .gallery-head h1 { margin: .8rem 0 .4rem; }
 }
+@media (max-width: 899px) {
+  .toolbar { margin: 0; padding: .65rem 0; border-top: 1px solid var(--border); }
+  .toolbar.compact { padding: .45rem 0; }
+  .gallery-head h1 { margin: .8rem 0 .5rem; }
+}
