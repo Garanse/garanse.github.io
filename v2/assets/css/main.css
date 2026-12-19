@@ -650,3 +650,10 @@ body.scrolled .site-header .toolbar { padding: .45rem 0; }
   .toolbar.compact .search input::placeholder { color: inherit; }
   .toolbar.compact #counter { display: block; }
 }
+.site-header { height: 56px; min-height: 56px; padding-top: .3rem; padding-bottom: .3rem; }
+.brand { font-size: 1.3rem; line-height: 1.1; }
+.brand small { font-size: .58rem; }
+@media (max-width: 899px) {
+  .toolbar { top: 56px; }
+  body.scrolled #site-nav.open { top: 56px; }
+}
