@@ -64,14 +64,17 @@
     var y = Math.max(0, window.scrollY);
     var p = Math.min(y / 140, 1);
     var nav = document.getElementById("site-nav");
-    var toolbar = document.querySelector(".toolbar");
-    if (nav && !nav.classList.contains("open")) {
-      nav.style.maxHeight = ((1 - p) * 56) + "px";
-      nav.style.opacity = String(1 - p);
-      nav.style.pointerEvents = p > 0.5 ? "none" : "";
+    var header = document.querySelector(".site-header");
+    if (nav && header && nav.parentElement === header && window.innerWidth <= 899) {
+      header.after(nav);
     }
+    var toolbar = document.querySelector(".toolbar");
+    if (nav) { nav.style.maxHeight = ""; nav.style.opacity = ""; }
     document.body.classList.toggle("scrolled", p > 0.85);
-    if (toolbar) toolbar.classList.toggle("compact", p > 0.85);
+    if (toolbar) {
+      toolbar.classList.toggle("compact", p > 0.85);
+      toolbar.style.maxHeight = (150 - p * 74) + "px";
+    }
   }
   window.addEventListener("scroll", function () {
     if (!ticking) { ticking = true; requestAnimationFrame(update); }

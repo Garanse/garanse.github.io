@@ -626,3 +626,11 @@ body.scrolled .site-header .toolbar { padding: .45rem 0; }
   .site-nav { transition: none; }
   .toolbar { transition: max-height .3s ease, padding .3s ease; }
 }
+@media (max-width: 899px) {
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--bg); }
+  #site-nav { display: flex; flex-wrap: nowrap; justify-content: space-between;
+    padding: 0 1rem; background: var(--bg); border-bottom: 1px solid var(--border); }
+  body.scrolled #site-nav { display: none; }
+  body.scrolled #site-nav.open { display: flex; flex-direction: column; position: sticky; top: 62px; z-index: 49; }
+  .toolbar { top: 62px; }
+}
