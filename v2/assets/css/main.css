@@ -634,3 +634,8 @@ body.scrolled .site-header .toolbar { padding: .45rem 0; }
   body.scrolled #site-nav.open { display: flex; flex-direction: column; position: sticky; top: 62px; z-index: 49; }
   .toolbar { top: 62px; }
 }
+@media (max-width: 899px) {
+  body.scrolled #site-nav { display: flex; }
+  body.scrolled #site-nav.open { position: fixed; top: 62px; left: 0; right: 0; z-index: 49;
+    flex-direction: column; align-items: flex-start; padding: .5rem 1rem; }
+}
