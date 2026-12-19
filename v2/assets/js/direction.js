@@ -75,3 +75,19 @@
     else if (y < 240) { toolbar.classList.remove("compact"); if (input) input.placeholder = "Citation, auteur, couleur…"; }
   }, { passive: true });
 })();
+
+(function () {
+  var sel = document.getElementById("sort-select");
+  if (!sel) return;
+  var labels = {};
+  Array.prototype.forEach.call(sel.options, function (o) { labels[o.value] = o.textContent; });
+  function paint() {
+    var compact = document.querySelector(".toolbar.compact");
+    Array.prototype.forEach.call(sel.options, function (o) {
+      o.textContent = (compact && o.selected) ? "Trier" : labels[o.value];
+    });
+  }
+  sel.addEventListener("change", paint);
+  new MutationObserver(paint).observe(document.querySelector(".toolbar"), { attributes: true, attributeFilter: ["class"] });
+  paint();
+})();

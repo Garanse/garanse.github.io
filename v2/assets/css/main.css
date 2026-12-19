@@ -578,3 +578,7 @@ html { scrollbar-gutter: stable; }
   }
   .toolbar.compact .sort-label { flex: 0 1 9.5rem; }
 }
+@media (max-width: 899px) {
+  .toolbar.compact .sort-label .visually-hidden { display: none; }
+  .toolbar.compact .sort-label { flex: 0 1 6.5rem; }
+}
