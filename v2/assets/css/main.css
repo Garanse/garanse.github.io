@@ -614,3 +614,11 @@ body.scrolled .site-header .toolbar { padding: .45rem 0; }
 }
 .direction-selector { bottom: .6rem; left: auto; right: .6rem; opacity: .85; }
 .viewer-close:focus-visible { outline-offset: -3px; }
+@media (max-width: 899px) {
+  .toolbar { border-top: 0; }
+  .toolbar.compact .search { width: auto; }
+  .toolbar.compact .search input { width: 44px; }
+  body.scrolled .nav-toggle::before { content: attr(data-page); font-size: .85rem; margin-right: .4rem; }
+  .expo-year h1, .yearnav { margin-bottom: .6rem; }
+  .contact-card { min-height: 0; }
+}

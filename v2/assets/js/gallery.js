@@ -795,8 +795,8 @@
   var toolbar = $("toolbar");
   window.addEventListener("scroll", function () {
     var y = window.scrollY;
-    if (y > 120) toolbar.classList.add("compact");
-    else if (y < 40) {
+    if (y > 64) toolbar.classList.add("compact");
+    else if (y < 24) {
       toolbar.classList.remove("compact");
       toolbar.classList.remove("search-open");
     }
