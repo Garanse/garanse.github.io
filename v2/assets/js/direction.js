@@ -71,8 +71,16 @@
     if (window.innerWidth > 899) { toolbar.classList.remove("compact"); return; }
     var input = document.getElementById("search-input");
     var stuck = toolbar.getBoundingClientRect().top <= 57;
-    if (stuck) { toolbar.classList.add("compact"); if (input) input.placeholder = "Rechercher"; }
-    else { toolbar.classList.remove("compact"); if (input) input.placeholder = "Citation, auteur, couleur…"; }
+    if (stuck && !toolbar.classList.contains("compact")) {
+      var before = toolbar.offsetHeight;
+      toolbar.classList.add("compact");
+      toolbar.style.marginBottom = (before - toolbar.offsetHeight + 19) + "px";
+      if (input) input.placeholder = "Rechercher";
+    } else if (!stuck && toolbar.classList.contains("compact")) {
+      toolbar.classList.remove("compact");
+      toolbar.style.marginBottom = "";
+      if (input) input.placeholder = "Citation, auteur, couleur…";
+    }
   }, { passive: true });
 })();
 
