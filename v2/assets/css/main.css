@@ -570,3 +570,4 @@ html { scrollbar-gutter: stable; }
   .toolbar.compact .search input::placeholder { color: var(--ink-muted); }
   .toolbar.compact .sort-label { flex: 0 1 7.5rem; }
 }
+.toolbar { border-top: 0; }
