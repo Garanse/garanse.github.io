@@ -50,6 +50,14 @@
   var nav = document.getElementById("site-nav");
   if (navToggle && nav) {
     navToggle.addEventListener("click", function () {
+      var spacer = document.getElementById("nav-spacer");
+      if (!spacer) {
+        spacer = document.createElement("div");
+        spacer.id = "nav-spacer";
+        nav.after(spacer);
+      }
+      if (!nav.classList.contains("open")) spacer.style.height = nav.offsetHeight + "px";
+      else spacer.style.height = "0";
       var open = nav.classList.toggle("open");
       navToggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
