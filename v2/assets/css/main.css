@@ -591,3 +591,6 @@ html { scrollbar-gutter: stable; }
 }
 .toolbar { margin-bottom: 1.2rem; }
 .toolbar, .toolbar.compact { padding-top: .65rem; padding-bottom: .65rem; }
+.yearnav { top: 56px; }
+.expo-year > h2 { font-family: var(--display); font-weight: 500; font-size: 2rem; margin: 2.2rem 0 .6rem; line-height: 1.15; }
+@media (min-width: 900px) { .yearnav { top: 104px; } }
