@@ -594,3 +594,10 @@ html { scrollbar-gutter: stable; }
 .yearnav { top: 56px; }
 .expo-year > h2 { font-family: var(--display); font-weight: 500; font-size: 2rem; margin: 2.2rem 0 .6rem; line-height: 1.15; }
 @media (min-width: 900px) { .yearnav { top: 104px; } }
+.date-scrubber { position: fixed; right: .35rem; top: 50%; transform: translateY(-50%); z-index: 40;
+  display: flex; flex-direction: column; gap: .15rem; padding: .4rem .25rem;
+  background: rgba(255,255,255,.85); border: 1px solid var(--border); border-radius: 999px;
+  touch-action: none; user-select: none; }
+.date-scrubber button { min-height: 32px; min-width: 44px; padding: .15rem .4rem; font-size: .8rem;
+  color: var(--ink-muted); border-radius: 999px; }
+.date-scrubber button.active { background: var(--ink); color: var(--bg); font-weight: 600; }
