@@ -583,7 +583,8 @@
   }
   $("viewer-close").addEventListener("click", function () { closeViewer(); });
   viewer.addEventListener("click", function (event) {
-    var target = window.__viewerDownTarget || event.target;
+    var target = event.detail === 0 ? event.target : (window.__viewerDownTarget || event.target);
+    window.__viewerDownTarget = null;
     var shareBtn = target.closest ? target.closest("[data-share]") : null;
     if (shareBtn) {
       var item = state.filtered[state.viewerIndex];
@@ -721,8 +722,9 @@
     var startX = 0, startY = 0, dx = 0, startT = 0, tracking = false, horizontal = false;
     viewer.addEventListener("pointerdown", function (event) {
       if (event.pointerType === "mouse" && event.button !== 0) return;
+      window.__viewerDownTarget = event.target;
       if (event.target.closest("input, select, #viewer-close, #viewer-prev, #viewer-next")) return;
-      tracking = true; horizontal = false; window.__viewerDownTarget = event.target;
+      tracking = true; horizontal = false;
       try { viewer.setPointerCapture(event.pointerId); } catch (e) {}
       startX = event.clientX; startY = event.clientY; dx = 0;
       startT = performance.now();
