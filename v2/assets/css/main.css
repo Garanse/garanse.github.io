@@ -601,3 +601,6 @@ html { scrollbar-gutter: stable; }
 .date-scrubber button { min-height: 32px; min-width: 44px; padding: .15rem .4rem; font-size: .8rem;
   color: var(--ink-muted); border-radius: 999px; }
 .date-scrubber button.active { background: var(--ink); color: var(--bg); font-weight: 600; }
+@media (min-width: 900px) {
+  .toolbar { top: 112px; margin-top: .8rem; }
+}
