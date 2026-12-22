@@ -583,7 +583,8 @@
   }
   $("viewer-close").addEventListener("click", function () { closeViewer(); });
   viewer.addEventListener("click", function (event) {
-    var shareBtn = event.target.closest("[data-share]");
+    var target = window.__viewerDownTarget || event.target;
+    var shareBtn = target.closest ? target.closest("[data-share]") : null;
     if (shareBtn) {
       var item = state.filtered[state.viewerIndex];
       if (item) {
@@ -598,7 +599,7 @@
       }
       return;
     }
-    var autre = event.target.closest("[data-goto-slug]");
+    var autre = target.closest ? target.closest("[data-goto-slug]") : null;
     if (autre) {
       var idx = state.filtered.findIndex(function (i) {
         return i.slug === autre.dataset.gotoSlug; });
@@ -625,7 +626,7 @@
         openZoom(); return;
       }
     }
-    var chip = event.target.closest("[data-color-filter]");
+    var chip = target.closest ? target.closest("[data-color-filter]") : null;
     if (!chip) return;
     state.filters.couleur = [chip.dataset.colorFilter];
     refreshChips(); applyFilters();
@@ -720,8 +721,8 @@
     var startX = 0, startY = 0, dx = 0, startT = 0, tracking = false, horizontal = false;
     viewer.addEventListener("pointerdown", function (event) {
       if (event.pointerType === "mouse" && event.button !== 0) return;
-      if (event.target.closest("input, select")) return;
-      tracking = true; horizontal = false;
+      if (event.target.closest("input, select, #viewer-close, #viewer-prev, #viewer-next")) return;
+      tracking = true; horizontal = false; window.__viewerDownTarget = event.target;
       try { viewer.setPointerCapture(event.pointerId); } catch (e) {}
       startX = event.clientX; startY = event.clientY; dx = 0;
       startT = performance.now();
